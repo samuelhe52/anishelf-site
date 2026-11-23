@@ -5,7 +5,7 @@ description: AniShelf 会保存哪些信息，会向 TMDb、TVMaze、iCloud 和�
 
 > 本页为英文隐私政策的中文译本，仅供参考。如两者存在差异，以[英文版本](/privacy/)为准。
 
-生效日期：2026 年 11 月 1 日
+生效日期：2026 年 11 月 23 日
 
 AniShelf 是一款适用于 iPhone、iPad 和 Mac 的动画资料库管理 App。本隐私政策说明 App 会处理哪些信息、如何使用这些信息，以及你可以做出的选择。
 
@@ -15,7 +15,8 @@ AniShelf 是一款适用于 iPhone、iPad 和 Mac 的动画资料库管理 App�
 - 可选的 iCloud 同步会将资料库追踪数据和部分偏好设置保存在你私有的 iCloud 数据库中。
 - AniShelf 无需注册 AniShelf 账号。iCloud 同步使用你的 Apple 账户，TMDb 相关功能使用你自行提供的 TMDb API 密钥。
 - 搜索、元数据、图片和播出时间等功能会联系外部服务。
-- 可选的智能功能使用设备上的 Apple Intelligence，或使用你提供 API 密钥的 OpenAI 或 OpenRouter 账户。
+- 可选的智能功能使用设备上的 Apple Intelligence，或使用你自己的 OpenAI、OpenRouter、阿里云百炼（Bailian）或 DeepSeek API 密钥。
+- 可选的 Mac 屏幕保护程序会把资料库中的图片和条目信息保存到你的“图片”文件夹。
 - AniShelf 不会出售你的个人信息。
 - AniShelf 不使用第三方广告 SDK。
 - AniShelf 不进行跨 App 追踪。
@@ -90,9 +91,17 @@ AniShelf 会下载你所浏览作品的海报或图片。这些图片可能会�
 
 智能功能（例如通过描述创建分类）在你设置之前处于关闭状态。使用 Apple Intelligence 时，请求通过 Apple 的 Foundation Models 框架运行，并受 Apple 的条款约束。
 
-如果你改为添加 OpenAI 或 OpenRouter 的 API 密钥，AniShelf 会使用你的密钥，将每个请求直接从你的设备发送给该服务商。请求包含你输入的描述，以及 AniShelf 所检查作品的标题、首播年份、类型、制作公司、题材和简介的开头部分，不包含你的笔记、评分、观看日期或资料库标识符。服务商会收到你的 IP 地址和标准网络元数据，并根据其自身的条款和隐私政策处理请求，包括你账户中的数据保留或模型训练设置。
+如果你改为添加 OpenAI、OpenRouter、阿里云百炼或 DeepSeek 的 API 密钥，AniShelf 会使用你的密钥，将每个请求直接从你的设备发送给该服务商。请求包含你输入的描述，以及 AniShelf 所检查作品的标题、首播年份、类型、制作公司、题材和简介的开头部分，不包含你的笔记、评分、观看日期或资料库标识符。服务商会收到你的 IP 地址和标准网络元数据，并根据其自身的条款和隐私政策处理请求，包括你账户中的数据保留或模型训练设置。
 
 AniShelf 将服务商密钥保存在设备的系统钥匙串中，这些密钥不会包含在备份或 CloudKit 同步中。在智能功能设置中移除密钥，会将其从钥匙串中删除。
+
+### 11. 可选的 Mac 屏幕保护程序 {#screen-saver}
+
+在 Mac 上，你可以在设置中安装 AniShelf 的屏幕保护程序。安装之前不会保存任何内容。安装后，AniShelf 会把你选择显示的条目（例如收藏或某个分类）的快照保存在 `~/Pictures/AniShelf Screen Saver` 文件夹中，并在资料库或屏幕保护程序设置变化时更新。
+
+快照包含这些条目的海报和其他图片，以及每个条目的标题、季、年份、题材、播出状态、TMDb 评分、标语、简介、观看状态、开始和完成日期；除非你关闭了评分功能，还包含你的评分。快照不包含你的笔记。屏幕保护程序在你的 Mac 上读取这个文件夹，不会连接网络。能够访问你“图片”文件夹的其他 App 和用户也可以读取它。
+
+在 AniShelf 的设置中卸载屏幕保护程序，会停止这些更新，并从该文件夹中移除图片和条目信息。
 
 ## AniShelf 如何使用信息 {#use}
 
@@ -128,6 +137,7 @@ AniShelf 目前不会：
 - TMDb API 密钥和智能功能服务商密钥保存在设备的钥匙串中。
 - 缓存的图片和临时导出文件可能会保留在设备存储中，直到被 App 或操作系统清除。
 - 你创建的备份会保存在你选择保存或分享的位置。
+- Mac 屏幕保护程序的快照会保留在你的“图片”文件夹中，直到你在 AniShelf 的设置中卸载屏幕保护程序或自行删除。
 - 关闭恢复提示后，保留的恢复数据库仍会留在设备上。删除当前资料库中的条目，不会删除这些保留的副本或单独导出的文件。
 - 如果你删除 App，操作系统也可能会删除部分本地存储的数据，但你单独导出或分享的文件不会被自动删除。卸载 App 本身不会删除其 iCloud 记录，钥匙串项目也可能独立于 App 存储而保留。
 
@@ -147,12 +157,14 @@ AniShelf 使用 TVMaze 进行节目匹配，并获取播出时间和即将播出
 
 [TVMaze 隐私政策](https://www.tvmaze.com/site/privacy)
 
-### OpenAI 和 OpenRouter {#openai-openrouter}
+### 智能功能云服务商 {#smart-features-providers}
 
-如果你为智能功能添加了 OpenAI 或 OpenRouter 的 API 密钥，AniShelf 会将智能功能请求发送给该服务商。OpenRouter 会将每个请求转发给运行你所选模型的公司。
+如果你添加了 OpenAI、OpenRouter、阿里云百炼（Bailian）或 DeepSeek 的 API 密钥，AniShelf 会将智能功能请求发送给该服务商。OpenRouter 会将每个请求转发给运行你所选模型的公司。AniShelf 会将百炼请求发送到阿里云华北2（北京）地域。
 
 [OpenAI 隐私政策](https://openai.com/policies/privacy-policy/)
 [OpenRouter 隐私政策](https://openrouter.ai/privacy)
+[阿里云百炼隐私声明](https://help.aliyun.com/en/model-studio/privacy-notice)
+[DeepSeek 开放平台隐私政策](https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html)
 
 ### Apple iCloud 和系统服务 {#apple}
 
@@ -174,6 +186,7 @@ AniShelf 并非面向 13 岁以下儿童，也不会有意收集儿童的个人�
 - 关闭 TMDb 中转，让 API 请求直接发送到 TMDb
 - 关闭播出时间功能并移除播出提醒订阅
 - 不设置智能功能，或随时移除服务商密钥
+- 不安装 Mac 屏幕保护程序，或卸载它以移除其快照
 - 在系统设置中管理通知权限和通知预览
 - 在 App 内删除资料库条目
 - 在提供相应控制的地方删除缓存数据

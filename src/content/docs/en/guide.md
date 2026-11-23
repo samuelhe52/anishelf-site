@@ -56,12 +56,12 @@ Categories sync with iCloud Sync and are included in backups.
 
 With Smart Features, you can describe a category in your own words, such as “mecha shows I rated 4 stars or higher”, and AniShelf finds the matching anime in your library.
 
-1. Open Settings › Smart Features and choose a model. Apple Intelligence runs on your device when it’s supported and turned on. On iOS, iPadOS, and macOS 27 or later, you can instead add your own OpenAI or OpenRouter API key.
+1. Open Settings › Smart Features and choose a model. Apple Intelligence runs on your device when it’s supported and turned on. On iOS, iPadOS, and macOS 27 or later, you can instead add your own API key for OpenAI, OpenRouter, Bailian (the key must be from the China (Beijing) region), or DeepSeek.
 2. With Library Categories on, choose **Describe…** from **Category** in the status bar’s menu or in the category manager. On Mac, it’s also in the sidebar.
 3. Type your description. AniShelf suggests a name, shows the filters it understood, and checks your anime one by one. Tap a poster to include it or leave it out.
 4. Tap **Create Category**.
 
-With OpenAI or OpenRouter, your description and some details of the anime being checked are sent to that provider. See the [Privacy Policy](/privacy/#smart-features).
+With one of these providers, your description and some details of the anime being checked are sent to that provider. See the [Privacy Policy](/privacy/#smart-features).
 
 ## Track what you watch {#track}
 

@@ -56,12 +56,12 @@ AniShelf 支持 iOS 或 iPadOS 26 及以上版本的 iPhone 与 iPad，并提供
 
 借助智能功能，你可以用自己的话描述一个分类，例如“我打了 4 星及以上的机战番”，AniShelf 会在资料库中找出匹配的动画。
 
-1. 打开设置 › 智能功能，选择要使用的模型。设备支持并开启 Apple Intelligence 时，可以使用在设备上运行的 Apple Intelligence。在 iOS、iPadOS 和 macOS 27 及更高版本上，也可以改用自己的 OpenAI 或 OpenRouter API 密钥。
+1. 打开设置 › 智能功能，选择要使用的模型。设备支持并开启 Apple Intelligence 时，可以使用在设备上运行的 Apple Intelligence。在 iOS、iPadOS 和 macOS 27 及更高版本上，也可以改用自己的 OpenAI、OpenRouter、阿里云百炼（Bailian，需使用华北2（北京）地域的 API 密钥）或 DeepSeek API 密钥。
 2. 开启资料库分类后，在状态栏菜单的 **分类** 或分类管理中选择 **通过描述创建…**。在 Mac 上，侧边栏中也有这个选项。
 3. 输入描述。AniShelf 会给出分类名称，显示它理解的筛选条件，并逐一检查你的动画。点击海报可以加入或排除作品。
 4. 点击 **创建分类**。
 
-使用 OpenAI 或 OpenRouter 时，你的描述和待检查动画的部分信息会发送给对应的服务商。详见[隐私政策](/zh/privacy/#smart-features)。
+使用这些服务商时，你的描述和待检查动画的部分信息会发送给对应的服务商。详见[隐私政策](/zh/privacy/#smart-features)。
 
 ## 记录观看 {#track}
 
