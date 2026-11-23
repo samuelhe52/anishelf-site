@@ -77,7 +77,7 @@ npm run og        # regenerate public/og/og-<locale>.png (needs `npx playwright 
 
 | Asset | Source |
 | --- | --- |
-| Screenshots (light, and dark in `dark/`) | `AniShelf/.app-store-assets/screenshots/{ios,ipad}/` |
+| Screenshots (light, and dark in `dark/`) | `AniShelf/.marketing/screenshots/{ios,ipad}/` |
 | iPhone 16 Pro hardware render (Black Titanium) | Pixelmator Pro export. Its display outline is the screen mask in `Phone.astro` |
 | 13-inch iPad Pro (M4) hardware render | Pixelmator Pro export, turned to landscape. Its display outline, rotated to match, is the screen mask in `Tablet.astro` |
 | iOS status bar icons (signal, Wi-Fi, battery) | Cropped from a Pixelmator Pro status bar export for the reminder Lock Screen |
