@@ -1,0 +1,124 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+import hardware from '../assets/devices/macbook-pro-14.png';
+// macOS 27 Golden Gate wallpaper, cropped to the display's shape, in light and dark.
+import wallpaper from '../assets/devices/macbook-wallpaper-light.jpg';
+import wallpaperDark from '../assets/devices/macbook-wallpaper-dark.jpg';
+import Screenshot from './Screenshot.astro';
+
+interface Props {
+  /** A 2490×1576 window screenshot with transparent corners, shown at its real size on the desktop. Omit it to fill the screen from the slot. */
+  src?: ImageMetadata;
+  /** The same screen in dark mode. */
+  dark?: ImageMetadata;
+  alt?: string;
+  sizes: string;
+  class?: string;
+}
+
+const { src, dark, alt = '', sizes, class: className } = Astro.props;
+---
+
+<figure class:list={['laptop', className]}>
+  <Picture
+    src={hardware}
+    alt=""
+    formats={['avif', 'webp']}
+    widths={[640, 1100, 1600, 2400]}
+    sizes={sizes}
+    loading="lazy"
+    decoding="async"
+    aria-hidden="true"
+  />
+  <div class="screen">
+    {
+      src ? (
+        <>
+          <div class="desktop" aria-hidden="true">
+            <Screenshot src={wallpaper} dark={wallpaperDark} alt="" widths={[640, 1100, 1600]} sizes={sizes} />
+          </div>
+          <div class="window">
+            <Screenshot src={src} dark={dark} alt={alt} widths={[640, 960, 1400, 2000]} sizes={sizes} alpha />
+          </div>
+        </>
+      ) : (
+        <slot />
+      )
+    }
+  </div>
+</figure>
+
+<style>
+  /*
+   * Apple's 14-inch MacBook Pro render: 3803×2296, with the 3024×1964 display
+   * 389.5px from the left and 54.5px from the top. The display is masked with
+   * its own outline, so the render's camera housing shows through the notch.
+   */
+  .laptop {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 3803 / 2296;
+  }
+
+  .laptop > :global(picture:first-child) {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  .laptop > :global(picture:first-child img) {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 2px 3px rgb(23 32 58 / 0.12)) drop-shadow(0 26px 24px rgb(23 32 58 / 0.24));
+  }
+
+  .screen {
+    position: absolute;
+    inset: 2.374% 10.242% 12.086%;
+    overflow: hidden;
+    background: #000;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3024 1964' preserveAspectRatio='none'%3E%3Cpath d='M 0 1964 L 0 67.65 C 0 42.75 0.00 30.30 5.22 20.96 C 8.92 14.36 14.36 8.92 20.96 5.22 C 30.30 0.00 42.75 0 67.65 0 L 1308.19 0 C 1315.48 0 1319.13 -0.00 1321.86 1.52 C 1323.79 2.61 1325.38 4.20 1326.47 6.13 C 1328.00 8.86 1328 12.51 1328 19.80 L 1328 34.30 C 1328 45.23 1328 50.69 1330.29 54.79 C 1331.91 57.69 1334.30 60.08 1337.20 61.70 C 1341.30 64 1346.76 64 1357.69 64 L 1666.30 64 C 1677.23 64 1682.69 64 1686.79 61.70 C 1689.69 60.08 1692.08 57.69 1693.70 54.79 C 1696 50.69 1696 45.23 1696 34.30 L 1696 19.80 C 1696 12.51 1695.99 8.86 1697.52 6.13 C 1698.61 4.20 1700.20 2.61 1702.13 1.52 C 1704.86 -0.00 1708.51 0 1715.80 0 L 2956.34 0 C 2981.24 0 2993.69 0.00 3003.03 5.22 C 3009.63 8.92 3015.07 14.36 3018.77 20.96 C 3023.99 30.30 3024 42.75 3024 67.65 L 3024 1964 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3024 1964' preserveAspectRatio='none'%3E%3Cpath d='M 0 1964 L 0 67.65 C 0 42.75 0.00 30.30 5.22 20.96 C 8.92 14.36 14.36 8.92 20.96 5.22 C 30.30 0.00 42.75 0 67.65 0 L 1308.19 0 C 1315.48 0 1319.13 -0.00 1321.86 1.52 C 1323.79 2.61 1325.38 4.20 1326.47 6.13 C 1328.00 8.86 1328 12.51 1328 19.80 L 1328 34.30 C 1328 45.23 1328 50.69 1330.29 54.79 C 1331.91 57.69 1334.30 60.08 1337.20 61.70 C 1341.30 64 1346.76 64 1357.69 64 L 1666.30 64 C 1677.23 64 1682.69 64 1686.79 61.70 C 1689.69 60.08 1692.08 57.69 1693.70 54.79 C 1696 50.69 1696 45.23 1696 34.30 L 1696 19.80 C 1696 12.51 1695.99 8.86 1697.52 6.13 C 1698.61 4.20 1700.20 2.61 1702.13 1.52 C 1704.86 -0.00 1708.51 0 1715.80 0 L 2956.34 0 C 2981.24 0 2993.69 0.00 3003.03 5.22 C 3009.63 8.92 3015.07 14.36 3018.77 20.96 C 3023.99 30.30 3024 42.75 3024 67.65 L 3024 1964 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  }
+
+  .desktop,
+  .desktop :global(picture),
+  .desktop :global(img) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .desktop :global(img) {
+    object-fit: cover;
+  }
+
+  /*
+   * A 1245×788pt window on the 1512×982pt display, centered below the 37pt menu
+   * bar: 267px from the sides and 231px from the top of the 3024×1964 display.
+   * The screenshot keeps its transparent corners, so the shadow follows them.
+   */
+  .window {
+    position: absolute;
+    left: 8.829%;
+    top: 11.762%;
+    width: 82.341%;
+    filter: drop-shadow(0 0 0.5px rgb(0 0 0 / 0.7)) drop-shadow(0 6px 16px rgb(0 0 0 / 0.45));
+  }
+
+  .window :global(picture),
+  .window :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .laptop > :global(picture:first-child img) {
+      filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35)) drop-shadow(0 26px 24px rgb(0 0 0 / 0.55));
+    }
+  }
+</style>

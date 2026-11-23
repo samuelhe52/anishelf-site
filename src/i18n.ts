@@ -40,6 +40,9 @@ export const badgeLocale: Record<Locale, 'en-us' | 'zh-cn' | 'ja-jp'> = {
   ja: 'ja-jp',
 };
 export const localeName: Record<Locale, string> = { en: 'English', zh: '简体中文', ja: '日本語' };
+export const saverLayoutIds = ['editorial', 'deck', 'timeline', 'wall', 'poster', 'backdrop', 'drift'] as const;
+export type SaverLayoutId = (typeof saverLayoutIds)[number];
+
 export const localeShort: Record<Locale, string> = { en: 'EN', zh: '中', ja: '日' };
 
 type Volume = {
@@ -95,6 +98,16 @@ export type Strings = {
     };
     reflect: Volume;
     everywhere: Volume & { exportLabel: string };
+    saver: Volume & {
+      fine: string;
+      guide: string;
+      /** Layout names on the showcase's tabs. */
+      layouts: Record<SaverLayoutId, string>;
+      tabsLabel: string;
+      slideAlt: (layout: string) => string;
+      pause: string;
+      play: string;
+    };
     terminal: Volume & {
       install: string;
       /** Copy button on the install command, then its label once copied. */
@@ -204,6 +217,26 @@ const en: Strings = {
       ],
       exportLabel: 'Export as',
     },
+    saver: {
+      spine: 'Unwind',
+      title: 'Your library, while your Mac rests.',
+      body: 'Turn your favorites, a category, or your whole library into a screen saver. Seven layouts, from a magazine cover to a timeline of when you watched each show. As your library changes, the screen saver keeps up on its own.',
+      fine: 'On Mac with macOS 26 or later. Set it up in Settings › Screen Saver.',
+      guide: 'Set up the screen saver',
+      layouts: {
+        editorial: 'Editorial Cover',
+        deck: 'Deck',
+        timeline: 'Timeline',
+        wall: 'Cover Wall',
+        poster: 'Poster',
+        backdrop: 'Backdrop',
+        drift: 'Depth Drift',
+      },
+      tabsLabel: 'Screen saver layouts',
+      slideAlt: (layout) => `AniShelf screen saver in the ${layout} layout`,
+      pause: 'Pause slideshow',
+      play: 'Play slideshow',
+    },
     terminal: {
       spine: 'Terminal',
       title: 'Your library, from the command line.',
@@ -268,6 +301,7 @@ const en: Strings = {
     stats: 'Library statistics with counts by watch status and favorites',
     ipadGrid: 'AniShelf on iPad with the poster grid and a side panel showing anime details',
     ipadStats: 'AniShelf on iPad showing library statistics and settings',
+    macGrid: 'AniShelf on Mac with the sidebar, poster grid, and inspector',
     tmdb: 'The Movie Database (TMDB) logo',
   },
 };
@@ -349,6 +383,26 @@ const zh: Strings = {
       ],
       exportLabel: '导出为',
     },
+    saver: {
+      spine: '屏保',
+      title: 'Mac 休息时，|资料库登场。',
+      body: '把收藏、某个分类或整个资料库变成屏幕保护程序。七种布局，从杂志封面到按观看时间排列的时间轴。资料库有变化时，屏幕保护程序会自动跟上。',
+      fine: '适用于 macOS 26 及更高版本的 Mac。在设置 › 屏幕保护程序中开始设置。',
+      guide: '设置屏幕保护程序',
+      layouts: {
+        editorial: '杂志封面',
+        deck: '卡组',
+        timeline: '时间轴',
+        wall: '海报墙',
+        poster: '海报',
+        backdrop: '背景图',
+        drift: '景深漂移',
+      },
+      tabsLabel: '屏幕保护程序布局',
+      slideAlt: (layout) => `AniShelf 屏幕保护程序：${layout}布局`,
+      pause: '暂停轮播',
+      play: '播放轮播',
+    },
     terminal: {
       spine: '终端',
       title: '在命令行里|翻看资料库。',
@@ -413,6 +467,7 @@ const zh: Strings = {
     stats: '资料库统计：各观看状态与收藏的数量',
     ipadGrid: 'iPad 上的 AniShelf：海报网格与显示动画详情的侧边栏',
     ipadStats: 'iPad 上的 AniShelf：资料库统计与设置',
+    macGrid: 'Mac 上的 AniShelf：侧边栏、海报网格与检查器',
     tmdb: 'The Movie Database（TMDB）标志',
   },
 };
@@ -494,6 +549,26 @@ const ja: Strings = {
       ],
       exportLabel: 'エクスポート形式',
     },
+    saver: {
+      spine: '眺める',
+      title: 'Macが休むあいだ、|ライブラリが主役に。',
+      body: 'お気に入り、カテゴリ、ライブラリ全体をスクリーンセーバにできます。雑誌の表紙のようなレイアウトから、視聴した時期順に並ぶタイムラインまで、7種類のレイアウトから選べます。ライブラリが変わると、スクリーンセーバも自動で追いつきます。',
+      fine: 'macOS 26以降のMacで使えます。設定 › スクリーンセーバから設定します。',
+      guide: 'スクリーンセーバを設定する',
+      layouts: {
+        editorial: '雑誌の表紙',
+        deck: 'デッキ',
+        timeline: 'タイムライン',
+        wall: 'カバーウォール',
+        poster: 'ポスター',
+        backdrop: '背景画像',
+        drift: '奥行きドリフト',
+      },
+      tabsLabel: 'スクリーンセーバのレイアウト',
+      slideAlt: (layout) => `AniShelfのスクリーンセーバ（${layout}レイアウト）`,
+      pause: 'スライドショーを一時停止',
+      play: 'スライドショーを再生',
+    },
     terminal: {
       spine: 'ターミナル',
       title: 'ライブラリを、|コマンドラインから。',
@@ -558,6 +633,7 @@ const ja: Strings = {
     stats: '視聴状況ごとの数とお気に入りを表示したライブラリの統計',
     ipadGrid: 'iPadのAniShelf。ポスターのグリッドと、作品の詳細を表示するサイドパネル',
     ipadStats: 'iPadのAniShelf。ライブラリの統計と設定',
+    macGrid: 'MacのAniShelf。サイドバー、ポスターグリッド、インスペクタ',
     tmdb: 'The Movie Database（TMDB）のロゴ',
   },
 };

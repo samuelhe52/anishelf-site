@@ -1,0 +1,416 @@
+---
+import Laptop from './Laptop.astro';
+import Screenshot from './Screenshot.astro';
+import { saverLayouts } from '../assets/screens';
+import { strings, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+const v = strings[locale].volumes.saver;
+const sizes = '(min-width: 1240px) 860px, 78vw';
+const widths = [640, 960, 1400, 2000];
+---
+
+<div class:list={['showcase', className]} data-saver>
+  <Laptop sizes="(min-width: 1240px) 1080px, 98vw" class="saver-laptop">
+    <div class="track" tabindex="0" role="group" aria-roledescription="carousel" aria-label={v.tabsLabel}>
+      {
+        saverLayouts.map((layout, i) => (
+          <div class:list={['slide', { current: i === 0 }]} id={`saver-${layout.id}`} role="tabpanel" aria-label={v.layouts[layout.id]}>
+            <Screenshot src={layout.src} alt={v.slideAlt(v.layouts[layout.id])} widths={widths} sizes={sizes} loading={i === 0 ? 'eager' : 'lazy'} />
+          </div>
+        ))
+      }
+    </div>
+  </Laptop>
+
+  <div class="controls">
+    <div class="tabs" role="tablist" aria-label={v.tabsLabel}>
+      {
+        saverLayouts.map((layout, i) => (
+          <button type="button" role="tab" aria-controls={`saver-${layout.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            {v.layouts[layout.id]}
+          </button>
+        ))
+      }
+    </div>
+    <button type="button" class="toggle" data-pause={v.pause} data-play={v.play} aria-label={v.pause} title={v.pause}>
+      <svg viewBox="0 0 16 16" aria-hidden="true" class="icon-pause"><rect x="3.5" y="2.5" width="3" height="11" rx="1"></rect><rect x="9.5" y="2.5" width="3" height="11" rx="1"></rect></svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true" class="icon-play"><path d="M4.5 2.8v10.4a.8.8 0 0 0 1.2.7l8.3-5.2a.8.8 0 0 0 0-1.4L5.7 2.1a.8.8 0 0 0-1.2.7Z"></path></svg>
+      <span class="progress" aria-hidden="true"></span>
+    </button>
+  </div>
+</div>
+
+<script>
+  const INTERVAL = 5000;
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-saver]')) {
+    const track = root.querySelector<HTMLElement>('.track')!;
+    const slides = [...track.querySelectorAll<HTMLElement>('.slide')];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const toggle = root.querySelector<HTMLButtonElement>('.toggle')!;
+    const screen = track.parentElement!;
+
+    let index = 0;
+    // The layout a tab or the timer is scrolling to. Slides passed on the way don't count.
+    let target: number | null = null;
+    let timer: number | undefined;
+    let visible = false;
+    let hovering = false;
+    // Visitors who ask for less motion start paused; the play button still works.
+    let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const select = (i: number) => {
+      index = i;
+      slides.forEach((slide, n) => slide.classList.toggle('current', n === i));
+      tabs.forEach((tab, n) => {
+        tab.setAttribute('aria-selected', String(n === i));
+        tab.tabIndex = n === i ? 0 : -1;
+      });
+    };
+
+    /*
+     * The screen is a fractional number of pixels wide, but scroll positions are whole pixels.
+     * Slides take the width rounded up, so every snap point is a whole pixel and the next slide
+     * starts just past the screen's edge. The current slide loses under a pixel to the clip.
+     */
+    let slideWidth = 0;
+    const offset = (i: number) => i * slideWidth;
+    const measure = () => {
+      slideWidth = Math.ceil(track.getBoundingClientRect().width);
+      track.style.setProperty('--slide', `${slideWidth}px`);
+    };
+    measure();
+
+    const go = (i: number, smooth = true) => {
+      target = smooth && i !== index ? i : null;
+      // Draw every slide before the first scroll frame, or the outgoing one blinks out.
+      root.classList.add('moving');
+      settleSoon();
+      track.scrollTo({ left: offset(i), behavior: smooth ? 'smooth' : 'instant' });
+      select(i);
+    };
+
+    // Safari has no scrollend event, so a pause in scroll events, with no finger down, marks the
+    // end of a scroll.
+    let settle: number | undefined;
+    let touching = false;
+    const settleSoon = () => {
+      clearTimeout(settle);
+      settle = window.setTimeout(() => {
+        if (touching) return;
+        root.classList.remove('moving');
+        target = null;
+      }, 150);
+    };
+    track.addEventListener(
+      'scroll',
+      () => {
+        root.classList.add('moving');
+        settleSoon();
+      },
+      { passive: true },
+    );
+    track.addEventListener('touchstart', () => (touching = true), { passive: true });
+    for (const type of ['touchend', 'touchcancel'] as const) {
+      track.addEventListener(
+        type,
+        () => {
+          touching = false;
+          settleSoon();
+        },
+        { passive: true },
+      );
+    }
+    // A swipe or trackpad scroll takes over from a scroll in progress.
+    for (const type of ['wheel', 'touchstart', 'pointerdown'] as const) {
+      track.addEventListener(type, () => (target = null), { passive: true });
+    }
+
+    // Wrapping from the last layout to the first fades instead of rewinding past every slide.
+    const advance = () => {
+      const next = (index + 1) % slides.length;
+      if (next !== 0) return go(next);
+      screen.classList.add('dim');
+      setTimeout(() => {
+        go(0, false);
+        screen.classList.remove('dim');
+      }, 280);
+    };
+
+    const running = () => !paused && visible && !hovering && !document.hidden;
+
+    const schedule = () => {
+      clearTimeout(timer);
+      root.classList.toggle('running', running());
+      // Restart the progress ring with the timer.
+      root.classList.remove('tick');
+      void root.offsetWidth;
+      if (!running()) return;
+      root.classList.add('tick');
+      timer = window.setTimeout(() => {
+        advance();
+        schedule();
+      }, INTERVAL);
+    };
+
+    const setPaused = (value: boolean) => {
+      paused = value;
+      const label = paused ? toggle.dataset.play! : toggle.dataset.pause!;
+      toggle.setAttribute('aria-label', label);
+      toggle.title = label;
+      root.classList.toggle('paused', paused);
+      schedule();
+    };
+
+    // The layout in view after a swipe, a trackpad scroll, or the keyboard.
+    const slideObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const i = slides.indexOf(entry.target as HTMLElement);
+          if (target !== null) {
+            if (i === target) target = null;
+            continue;
+          }
+          if (i !== index) {
+            select(i);
+            schedule();
+          }
+        }
+      },
+      { root: track, threshold: 0.6 },
+    );
+    slides.forEach((slide) => slideObserver.observe(slide));
+
+    // Only play while the showcase is on screen.
+    new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        schedule();
+      },
+      { threshold: 0.35 },
+    ).observe(root);
+
+    tabs.forEach((tab, i) =>
+      tab.addEventListener('click', () => {
+        go(i);
+        schedule();
+      }),
+    );
+
+    // Arrow keys move between tabs, as in any tab list.
+    root.querySelector('[role="tablist"]')!.addEventListener('keydown', (event) => {
+      const key = (event as KeyboardEvent).key;
+      const step = key === 'ArrowRight' ? 1 : key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      event.preventDefault();
+      const i = (index + step + tabs.length) % tabs.length;
+      go(i);
+      tabs[i].focus();
+      schedule();
+    });
+
+    toggle.addEventListener('click', () => setPaused(!paused));
+    screen.addEventListener('pointerenter', () => {
+      hovering = true;
+      schedule();
+    });
+    screen.addEventListener('pointerleave', () => {
+      hovering = false;
+      schedule();
+    });
+    document.addEventListener('visibilitychange', schedule);
+    // Keep the current layout aligned when the window resizes.
+    new ResizeObserver(() => {
+      measure();
+      track.scrollTo({ left: offset(index), behavior: 'instant' });
+    }).observe(track);
+
+    setPaused(paused);
+  }
+</script>
+
+<style>
+  .showcase {
+    display: grid;
+    justify-items: center;
+    gap: clamp(1.4rem, 3vw, 2.2rem);
+  }
+
+  .showcase :global(.saver-laptop) {
+    width: min(100%, 1080px);
+  }
+
+  /* The slides scroll sideways and snap one layout at a time. */
+  .track {
+    display: flex;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    outline: none;
+  }
+
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .showcase :global(.screen) {
+    transition: opacity 0.28s ease;
+  }
+
+  .showcase :global(.screen.dim) {
+    opacity: 0;
+  }
+
+  /*
+   * At rest only the current layout is drawn, so however a browser rounds the scroll position,
+   * no sliver of a neighbor shows. Every slide is drawn while the strip moves.
+   */
+  .showcase:not(.moving) .slide:not(.current) {
+    visibility: hidden;
+  }
+
+  .track:focus-visible {
+    box-shadow: inset 0 0 0 3px #6dbff2;
+  }
+
+  .slide {
+    position: relative;
+    flex: 0 0 var(--slide, 100%);
+    overflow: hidden;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  /* Full width, so the scroll range ends exactly at its whole-pixel start. */
+  .slide:last-child {
+    flex-basis: 100%;
+  }
+
+  /* Captured at the 14-inch display's 3024 × 1964, so each layout fills the screen exactly. */
+  .slide > :global(picture),
+  .slide > :global(picture img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .slide > :global(picture img) {
+    object-fit: cover;
+  }
+
+  /* ---------- Controls ---------- */
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem 1rem;
+    max-width: 100%;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+
+  [role='tab'] {
+    padding: 0.42rem 0.9rem;
+    border: 1px solid rgb(243 235 220 / 0.18);
+    border-radius: 999px;
+    background: rgb(243 235 220 / 0.05);
+    color: rgb(243 235 220 / 0.72);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 540;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+
+  [role='tab']:hover {
+    color: #f3ebdc;
+    border-color: rgb(243 235 220 / 0.4);
+  }
+
+  [role='tab'][aria-selected='true'] {
+    background: #f3ebdc;
+    border-color: #f3ebdc;
+    color: #17203a;
+  }
+
+  [role='tab']:focus-visible,
+  .toggle:focus-visible {
+    outline: 2px solid #6dbff2;
+    outline-offset: 2px;
+  }
+
+  /* Pause and play, ringed by the time left on the current layout. */
+  .toggle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(243 235 220 / 0.08);
+    color: #f3ebdc;
+    cursor: pointer;
+  }
+
+  .toggle svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    fill: currentColor;
+  }
+
+  .icon-play,
+  .paused .icon-pause {
+    display: none;
+  }
+
+  .paused .icon-play {
+    display: block;
+  }
+
+  .progress {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(#f6c98f var(--p, 0turn), rgb(243 235 220 / 0.14) 0);
+    -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+    mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+  }
+
+  @property --p {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0turn;
+  }
+
+  .tick.running .progress {
+    animation: progress 5s linear forwards;
+  }
+
+  @keyframes progress {
+    to {
+      --p: 1turn;
+    }
+  }
+</style>

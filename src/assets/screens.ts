@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import type { SaverLayoutId } from '../i18n';
 import grid from './screens/iphone/01-poster-grid-view.jpeg';
 import gridDark from './screens/iphone/dark/01-poster-grid-view.jpeg';
 import gallery from './screens/iphone/02-featured-library-card.jpeg';
@@ -15,6 +16,14 @@ import ipadGrid from './screens/ipad/01-grid-view-inspector.jpeg';
 import ipadGridDark from './screens/ipad/dark/01-grid-view-inspector.jpeg';
 import ipadStats from './screens/ipad/04-library-stats-and-settings.jpeg';
 import ipadStatsDark from './screens/ipad/dark/04-library-stats-and-settings.jpeg';
+import macGrid from './screens/mac/dark/01-library-window.png';
+import saverEditorial from './screens/mac/screen-saver/01-editorial-cover.jpeg';
+import saverDeck from './screens/mac/screen-saver/02-deck-fan.jpeg';
+import saverTimeline from './screens/mac/screen-saver/04-timeline.jpeg';
+import saverWall from './screens/mac/screen-saver/05-cover-wall.jpeg';
+import saverPoster from './screens/mac/screen-saver/07-poster-fusion.jpeg';
+import saverBackdrop from './screens/mac/screen-saver/08-backdrop.jpeg';
+import saverDrift from './screens/mac/screen-saver/09-depth-drift.jpeg';
 
 /** A screenshot and its dark-mode twin, ready to spread onto `<Phone>` or `<Tablet>`. */
 export interface Screen {
@@ -31,4 +40,17 @@ export const screens = {
   stats: { src: stats, dark: statsDark },
   ipadGrid: { src: ipadGrid, dark: ipadGridDark },
   ipadStats: { src: ipadStats, dark: ipadStatsDark },
+  // The Mac shots exist only in dark mode so far.
+  macGrid: { src: macGrid, dark: macGrid },
 } satisfies Record<string, Screen>;
+
+/** Screen saver layouts, in the order the showcase plays them. They're dark in both themes. */
+export const saverLayouts = [
+  { id: 'editorial', src: saverEditorial },
+  { id: 'deck', src: saverDeck },
+  { id: 'timeline', src: saverTimeline },
+  { id: 'wall', src: saverWall },
+  { id: 'poster', src: saverPoster },
+  { id: 'backdrop', src: saverBackdrop },
+  { id: 'drift', src: saverDrift },
+] as const satisfies readonly { id: SaverLayoutId; src: ImageMetadata }[];

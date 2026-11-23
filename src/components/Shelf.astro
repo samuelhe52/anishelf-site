@@ -10,7 +10,7 @@ const { locale, ids } = Astro.props;
 const t = strings[locale];
 const vols = Object.values(t.volumes);
 // Height of each spine, in rem, so the row reads like real, uneven books.
-const heights = [15.5, 17, 14.5, 16.5, 15, 17.5];
+const heights = [15.5, 17, 14.5, 16.5, 15, 16, 17.5];
 ---
 
 <nav class="shelf wrap" aria-label={t.shelfLabel} id="volumes">
@@ -18,7 +18,7 @@ const heights = [15.5, 17, 14.5, 16.5, 15, 17.5];
   <ol class="row">
     {
       vols.map((v, i) => (
-        <li style={`--h:${heights[i]}rem;--c:var(--spine-${i + 1})`} data-tone={[2, 4, 6].includes(i + 1) ? 'light' : 'dark'}>
+        <li style={`--h:${heights[i]}rem;--c:var(--spine-${i + 1})`} data-tone={[2, 4, 7].includes(i + 1) ? 'light' : 'dark'}>
           <a class="spine" href={`#${ids[i]}`}>
             <span class="no">{String(i + 1).padStart(2, '0')}</span>
             <span class="title">{v.spine}</span>

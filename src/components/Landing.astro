@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Phone from './Phone.astro';
 import Tablet from './Tablet.astro';
+import Laptop from './Laptop.astro';
+import SaverShowcase from './SaverShowcase.astro';
 import StoreBadge from './StoreBadge.astro';
 import GitHubBadge from './GitHubBadge.astro';
 import SiteHeader from './SiteHeader.astro';
@@ -24,6 +26,7 @@ import {
   CLI_URL,
   CLI_VERSION,
   TESTFLIGHT_URL,
+  docPath,
   strings,
   type Locale,
 } from '../i18n';
@@ -35,7 +38,7 @@ interface Props {
 const { locale } = Astro.props;
 const t = strings[locale];
 const v = t.volumes;
-const ids = ['collect', 'track', 'remind', 'reflect', 'sync', 'terminal'];
+const ids = ['collect', 'track', 'remind', 'reflect', 'sync', 'saver', 'terminal'];
 const label = (n: number) => t.volumeLabel(n);
 const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52/anishelf-cli.git@${CLI_VERSION}`;
 ---
@@ -165,7 +168,10 @@ const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52
           <h2 id={`${ids[4]}-title`}><Phrases text={v.everywhere.title} /></h2>
           <p class="body">{v.everywhere.body}</p>
         </div>
-        <Tablet class="sync-tablet" {...screens.ipadGrid} alt={t.alt.ipadGrid} sizes="(min-width: 1240px) 1100px, 92vw" />
+        <div class="sync-stage">
+          <Tablet class="sync-tablet" {...screens.ipadGrid} alt={t.alt.ipadGrid} sizes="(min-width: 1240px) 900px, 76vw" />
+          <Laptop class="sync-laptop" {...screens.macGrid} alt={t.alt.macGrid} sizes="(min-width: 1240px) 440px, 38vw" />
+        </div>
         <div class="sync-foot">
           <ul class="points">{v.everywhere.points?.map((p) => <li>{p}</li>)}</ul>
           <ExportFormats label={v.everywhere.exportLabel} />
@@ -173,12 +179,28 @@ const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52
       </div>
     </section>
 
-    <!-- Vol. 06 — Terminal -->
-    <section class="vol vol-tint" id={ids[5]} aria-labelledby={`${ids[5]}-title`}>
+    <!-- Vol. 06 — Screen saver -->
+    <section class="vol night" id={ids[5]} aria-labelledby={`${ids[5]}-title`}>
+      <div class="wrap saver">
+        <div class="saver-head reveal">
+          <p class="mono vol-label"><b>{label(6)}</b><i></i>{v.saver.spine}</p>
+          <h2 id={`${ids[5]}-title`}><Phrases text={v.saver.title} /></h2>
+          <p class="body">{v.saver.body}</p>
+        </div>
+        <SaverShowcase locale={locale} />
+        <p class="fine saver-fine">
+          {v.saver.fine}
+          <a href={`${docPath(locale, 'guide')}#screen-saver`}>{v.saver.guide}<span aria-hidden="true">&nbsp;→</span></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Vol. 07 — Terminal -->
+    <section class="vol" id={ids[6]} aria-labelledby={`${ids[6]}-title`}>
       <div class="wrap vol-grid">
         <div class="vol-copy reveal">
-          <p class="mono vol-label"><b>{label(6)}</b><i></i>{v.terminal.spine}</p>
-          <h2 id={`${ids[5]}-title`}><Phrases text={v.terminal.title} /></h2>
+          <p class="mono vol-label"><b>{label(7)}</b><i></i>{v.terminal.spine}</p>
+          <h2 id={`${ids[6]}-title`}><Phrases text={v.terminal.title} /></h2>
           <p class="body">{v.terminal.body}</p>
           <p class="links-row">
             <a href={CLI_URL} rel="noopener">anishelf-cli<span aria-hidden="true">&nbsp;↗</span></a>
@@ -817,9 +839,71 @@ const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52
     max-width: 40rem;
   }
 
-  .sync :global(.sync-tablet) {
+  /* The iPad leads; a smaller Mac stands in front of its lower right corner. */
+  .sync-stage {
+    position: relative;
     width: min(100%, 1100px);
     margin-inline: auto;
+    padding-bottom: 7%;
+  }
+
+  .sync-stage :global(.sync-tablet) {
+    width: 82%;
+  }
+
+  .sync-stage :global(.sync-laptop) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 40%;
+  }
+
+  /* Vol. 06: the screen saver, at night in either theme. */
+  .night {
+    color: #f3ebdc;
+    background:
+      radial-gradient(60% 50% at 50% 62%, rgb(109 191 242 / 0.12), transparent 70%),
+      linear-gradient(180deg, transparent, #0d1226 6%, #0a0e1f 94%, transparent);
+  }
+
+  .night .vol-label,
+  .night .body {
+    color: #b7bdd2;
+  }
+
+  .night .vol-label b {
+    color: #f6b27c;
+  }
+
+  .saver {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .saver-head {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .saver-head .body {
+    max-width: 42rem;
+  }
+
+  .saver-fine {
+    justify-self: center;
+    max-width: 40rem;
+    margin-top: 0;
+    text-align: center;
+    color: #7d84a0;
+  }
+
+  .saver-fine a {
+    margin-inline-start: 0.5rem;
+    font-weight: 560;
+    color: #9ad3f7;
+    text-decoration: none;
+    white-space: nowrap;
   }
 
   .sync-foot {
