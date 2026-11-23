@@ -129,6 +129,19 @@ Posters prefer the anime’s original language by default. To show posters in yo
 
 The new language applies only to info that AniShelf fetches afterward. AniShelf asks whether to refresh your existing entries. Tap **Refresh** to update them now. With a large library, this can take a while. To refresh later, tap **Refresh Infos** in Settings › Metadata & Images.
 
+## Show your library as a Mac screen saver {#screen-saver}
+
+On Mac, AniShelf can turn your library into a screen saver. Open Settings › **Screen Saver**. The preview at the top updates as you change the settings.
+
+1. Under **Show**, choose **Favorites**, **Watched**, or **All Library Entries**. With Library Categories on, you can also choose one of your categories. Under **Entry Type**, choose **All**, **Series**, or **Movies**.
+2. Choose a **Layout**: Editorial Cover, Deck, Timeline, Wall, Poster, Backdrop, or Depth Drift. Deck, Poster, and Wall each have two modes: Fan or Pile, Focus or Fusion, and Cover or Flip.
+3. Under **Customize**, adjust the layout, such as the interval between slides or the number of rows. For Timeline, **Date Source** orders entries by **Date On Air** or by your **Watch Dates**. Under **Details**, choose what appears with each entry, such as the tagline, overview, or your score.
+4. Under **Setup**, click **Install…** and follow the macOS prompt. Then click **Open Wallpaper Settings**, click **Screen Saver…**, and choose AniShelf under **Other** at the bottom of the list. If AniShelf asks for access to your Pictures folder, allow it.
+
+Once it’s installed, AniShelf saves the artwork the screen saver needs in `~/Pictures/AniShelf Screen Saver` and updates it when your library or these settings change. The line under **Setup** shows whether the artwork is up to date. The screen saver doesn’t connect to the network. See the [Privacy Policy](/privacy/#screen-saver).
+
+To remove it, click **Uninstall Screen Saver…**. AniShelf stops updating the screen saver and deletes its artwork. To finish, click **Open Wallpaper Settings**, click **Screen Saver…**, Control-click AniShelf, and choose **Delete “AniShelf”**.
+
 ## Troubleshooting {#troubleshooting}
 
 ### The API key won’t validate, or search finds nothing {#tmdb-connection}
@@ -172,6 +185,11 @@ This appears when AniShelf’s iCloud data was deleted in your device’s iCloud
 ### AniShelf asks you to update before opening your library {#update-required}
 
 A newer version of AniShelf saved your library, for example on another device or after you went back to an older build. Your library is safe: AniShelf hasn’t changed or moved it, and iCloud Sync is paused. Tap **Open App Store** and update AniShelf to open it.
+
+### The Mac screen saver shows a message instead of your library {#screen-saver-message}
+
+- **“AniShelf has a newer screen saver”:** after AniShelf updates, its screen saver needs to be installed again. Open Settings › Screen Saver and click **Install…**. If the message is still there after you reinstall, quit System Settings. In Activity Monitor, search for `legacyScreenSaver`, select only the processes with exactly that name, click the Stop button, and choose **Quit**. Then reopen System Settings and preview AniShelf again.
+- **“Set up the screen saver in AniShelf”:** AniShelf hasn’t saved any artwork yet, or you uninstalled the screen saver in AniShelf. Open Settings › Screen Saver and click **Install…**.
 
 ### Something else isn’t working {#other-problems}
 
