@@ -11,6 +11,7 @@ description: 获取 AniShelf 的使用帮助，报告 Bug 或提出功能建议�
 
 - **Bug 与功能建议**：请[在 GitHub 上提交 issue](https://github.com/samuelhe52/AniShelf/issues)。提交前请先搜索现有 issue，有相同的就在其下补充。
 - **其他问题（包括隐私相关问题）**：请发送邮件至 [samuelhe52@outlook.com](mailto:samuelhe52@outlook.com)。没有 GitHub 账号的话，也可以通过邮件报告 Bug。
+- **交流与反馈**：欢迎加入 QQ 交流群 1091018757，交流使用心得、反馈问题。
 
 AniShelf 由一位开发者利用业余时间维护，回复可能需要几天时间，感谢理解。
 

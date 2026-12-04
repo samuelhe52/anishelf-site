@@ -11,6 +11,7 @@ The [User Guide](/guide/) covers [getting a TMDb API key](/guide/#api-key), [wha
 
 - **Bugs and feature requests:** [open an issue on GitHub](https://github.com/samuelhe52/AniShelf/issues). Search existing issues first, and add to a matching one.
 - **Anything else, including privacy questions:** email [samuelhe52@outlook.com](mailto:samuelhe52@outlook.com). Email works for bug reports too, if you don’t have a GitHub account.
+- **Chat with other users:** join the QQ group, 1091018757. Discussion is mainly in Chinese.
 
 AniShelf is made by one developer in their spare time, so replies can take a few days.
 

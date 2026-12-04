@@ -133,6 +133,8 @@ export type Strings = {
     source: string;
     contact: string;
     blog: string;
+    /** Community chat entry; only locales with an audience for it set this. */
+    community?: string;
     tmdb: string;
     apple: string;
     artwork: string;
@@ -286,6 +288,7 @@ const en: Strings = {
     source: 'Source on GitHub',
     contact: 'Contact',
     blog: 'Blog',
+    community: 'QQ group 1091018757',
     tmdb: 'This product uses the TMDB API but is not endorsed or certified by TMDB.',
     apple:
       'Apple, the Apple logo, iPhone, iPad, and Mac are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.',
@@ -452,6 +455,7 @@ const zh: Strings = {
     source: 'GitHub 源代码',
     contact: '联系',
     blog: '博客',
+    community: 'QQ 交流群 1091018757',
     tmdb: '本产品使用 TMDB API，但未经 TMDB 认可或认证。',
     apple:
       'Apple、Apple 标志、iPhone、iPad 和 Mac 是 Apple Inc. 在美国和其他国家/地区注册的商标。App Store 是 Apple Inc. 的服务商标。',

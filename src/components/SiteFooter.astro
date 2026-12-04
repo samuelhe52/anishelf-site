@@ -41,6 +41,7 @@ const year = new Date().getFullYear();
       <li><a href={`mailto:${CONTACT_EMAIL}`}>{t.footer.contact}</a></li>
       <li><a href={X_URL} rel="noopener">X</a></li>
       <li><a href={BLOG_URL} rel="noopener">{t.footer.blog}</a></li>
+      {t.footer.community && <li>{t.footer.community}</li>}
     </ul>
   </div>
   <div class="legal">
@@ -76,6 +77,10 @@ const year = new Date().getFullYear();
     padding: 0;
     list-style: none;
     font-size: 0.93rem;
+  }
+
+  .foot-links li {
+    color: var(--ink-soft);
   }
 
   .foot-links a {
