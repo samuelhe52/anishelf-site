@@ -2,8 +2,8 @@ import type { ImageMetadata } from 'astro';
 import type { SaverLayoutId } from '../i18n';
 import grid from './screens/iphone/01-poster-grid-view.jpeg';
 import gridDark from './screens/iphone/dark/01-poster-grid-view.jpeg';
-import gallery from './screens/iphone/02-featured-library-card.jpeg';
-import galleryDark from './screens/iphone/dark/02-featured-library-card.jpeg';
+import gallery from './screens/iphone/02-coverflow-gallery.jpeg';
+import galleryDark from './screens/iphone/dark/02-coverflow-gallery.jpeg';
 import list from './screens/iphone/03-library-list-view.jpeg';
 import listDark from './screens/iphone/dark/03-library-list-view.jpeg';
 import detail from './screens/iphone/04-anime-detail-overview.jpeg';
@@ -12,6 +12,8 @@ import manage from './screens/iphone/05-watch-management-sheet.jpeg';
 import manageDark from './screens/iphone/dark/05-watch-management-sheet.jpeg';
 import stats from './screens/iphone/06-library-stats-overview.jpeg';
 import statsDark from './screens/iphone/dark/06-library-stats-overview.jpeg';
+import timeline from './screens/iphone/07-timeline.jpeg';
+import timelineDark from './screens/iphone/dark/07-timeline.jpeg';
 import ipadGrid from './screens/ipad/01-grid-view-inspector.jpeg';
 import ipadGridDark from './screens/ipad/dark/01-grid-view-inspector.jpeg';
 import ipadStats from './screens/ipad/04-library-stats-and-settings.jpeg';
@@ -38,6 +40,7 @@ export const screens = {
   detail: { src: detail, dark: detailDark },
   manage: { src: manage, dark: manageDark },
   stats: { src: stats, dark: statsDark },
+  timeline: { src: timeline, dark: timelineDark },
   ipadGrid: { src: ipadGrid, dark: ipadGridDark },
   ipadStats: { src: ipadStats, dark: ipadStatsDark },
   // The Mac shots exist only in dark mode so far.

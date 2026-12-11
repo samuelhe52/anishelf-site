@@ -34,7 +34,8 @@ Tap the search button at the bottom right, then search for a series or film by n
 
 ## Browse your library {#library}
 
-- Tap the icon at the bottom left to switch between the grid, list, and gallery views.
+- Tap the icon at the bottom left to switch between the grid, list, gallery, and timeline views. The gallery uses a CoverFlow layout. To use the classic one, change **Gallery Style** in Settings › Appearance & Interaction.
+- The timeline shows recent and upcoming episodes of the airing anime you’re watching or plan to watch. On Mac, choose **Recently Airing** in the sidebar.
 - Use the status bar at the bottom center to show one status at a time, such as Watching.
 - Touch and hold an entry for more actions. In list view, swipe an entry left or right to update its status or delete it. Swipe left and tap **Open**, or swipe all the way, to open it in another app. To skip the choice, pick an app under **Swipe Action Opens** in Settings › Appearance & Interaction.
 - On Mac, the sidebar holds your library and categories, and the selected entry's details appear in the inspector beside it. Choose File › **New Window** to open another window. On iPad and Mac, each window keeps its own category, filters, sorting, and view mode.
@@ -45,6 +46,7 @@ Tap the search button at the bottom right, then search for a series or film by n
 Categories are off by default. To turn them on, open Settings › Library & Tracking and turn on **Library Categories**.
 
 - **Add anime to a category:** in list or grid view, tap **Select**, choose some anime, and tap **Category**. Pick a category to add or remove the selected anime, or tap **New Category…** to create one with them. The menu stays open, so you can pick several categories.
+- **When adding anime:** choose one or more categories for the anime you add from search.
 - **Switch categories:** tap the title at the top of the library, or choose **Category** in the status bar's menu at the bottom center. **All** shows your whole library. Status filters and sorting still apply inside a category.
 - **Manage categories:** choose **Edit Categories…** in the title menu, or tap **Manage Categories** in Settings, to rename, delete, or reorder categories. Deleting a category doesn't remove its anime from your library.
 - **Category tabs:** turn on **Sticky Category Strip** to keep category tabs below the navigation bar in list and grid views. Tap a tab to switch. Touch and hold a tab to rename or delete it, or choose **Reorder Tabs**, drag the tabs into place, and tap **Done**.
@@ -86,6 +88,7 @@ Series and seasons can keep a note for each episode alongside the overall note.
 
 - **Write a note:** in the Notes section of the detail page, tap **Overall** or an episode to edit its note. Tap **Other…** to pick another episode.
 - **From the episode list:** on iPhone and iPad, touch and hold an episode, then tap **Add Note** in its preview. On Mac, right-click the episode and choose **Add Note**.
+- **Bookmark an episode:** swipe right on it in the episode list, or right-click it on Mac.
 - **Move or delete a note:** touch and hold the episode’s note button (right-click on Mac), then choose **Move to Episode…** or **Delete Note**.
 
 A series and its seasons share episode notes, so a note written on a season also appears on its series. Episode notes sync with iCloud Sync and are included in backups and exports.
@@ -190,6 +193,10 @@ A newer version of AniShelf saved your library, for example on another device or
 
 - **“AniShelf has a newer screen saver”:** after AniShelf updates, its screen saver needs to be installed again. Open Settings › Screen Saver and click **Install…**. If the message is still there after you reinstall, quit System Settings. In Activity Monitor, search for `legacyScreenSaver`, select only the processes with exactly that name, click the Stop button, and choose **Quit**. Then reopen System Settings and preview AniShelf again.
 - **“Set up the screen saver in AniShelf”:** AniShelf hasn’t saved any artwork yet, or you uninstalled the screen saver in AniShelf. Open Settings › Screen Saver and click **Install…**.
+
+### AniShelf uses a lot of storage {#storage}
+
+Since version 1.108.0, AniShelf caches images at a smaller size, but images cached by earlier versions stay until you clear them. In Settings › Metadata & Images, tap **Check Metadata Cache Size**, then **Clear Cache**. Then tap **Prefetch Images** to download them again.
 
 ### Something else isn’t working {#other-problems}
 

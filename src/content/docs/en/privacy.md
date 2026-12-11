@@ -3,7 +3,7 @@ title: Privacy Policy
 description: What AniShelf stores, what it sends to TMDb, TVMaze, iCloud, and optional Smart Features providers, and the choices you have.
 ---
 
-Effective date: November 23, 2026
+Effective date: December 11, 2026
 
 AniShelf is an anime library management app for iPhone, iPad, and Mac. This
 Privacy Policy explains what information the app handles, how that information
@@ -83,14 +83,16 @@ These requests may include information such as:
 TMDb and any services involved in delivering that content may receive your IP
 address and standard network metadata as part of those requests.
 
-When broadcast schedules are enabled, AniShelf also contacts TVMaze to match
-shows and retrieve broadcast times and upcoming episodes. These requests may
+While Broadcast Airtimes is on (it is on by default), AniShelf also contacts
+TVMaze to match shows and retrieve broadcast times and upcoming episodes. These requests may
 include show titles and IMDb, TVDB, or TVMaze identifiers. TVMaze receives your
 IP address and standard request information. Schedule lookups do not send your
 notes, ratings, or watch progress.
 
-Requests can occur when you browse, add or restore entries, refresh library
-metadata, or refresh airing reminders, including background reminder refreshes.
+Requests can occur when you browse, add or restore entries, open the Timeline,
+refresh library metadata, or refresh airing reminders, including background
+reminder refreshes. Reminders you have turned on keep refreshing from TVMaze even
+while Broadcast Airtimes is off.
 
 ### 5. Optional TMDb Relay {#relay}
 
