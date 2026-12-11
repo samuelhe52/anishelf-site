@@ -135,7 +135,6 @@ const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52
           <p class="mono vol-label"><b>{label(3)}</b><i></i>{v.timeline.spine}</p>
           <h2 id={`${ids[2]}-title`}><Phrases text={v.timeline.title} /></h2>
           <p class="body">{v.timeline.body}</p>
-          <ul class="points">{v.timeline.points?.map((p) => <li>{p}</li>)}</ul>
           <p class="fine">{v.timeline.source}</p>
         </div>
         <div class="timeline-stage">
@@ -181,7 +180,7 @@ const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52
     </section>
 
     <!-- Vol. 06 — Screen saver -->
-    <section class="vol night" id={ids[5]} aria-labelledby={`${ids[5]}-title`}>
+    <section class="vol" id={ids[5]} aria-labelledby={`${ids[5]}-title`}>
       <div class="wrap saver">
         <div class="saver-head reveal">
           <p class="mono vol-label"><b>{label(6)}</b><i></i>{v.saver.spine}</p>
@@ -207,7 +206,6 @@ const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52
             <a href={CLI_URL} rel="noopener">anishelf-cli<span aria-hidden="true">&nbsp;↗</span></a>
             <a href={CLI_SKILL_URL} rel="noopener">SKILL.md<span aria-hidden="true">&nbsp;↗</span></a>
           </p>
-          <p class="fine agents">{v.terminal.agents}</p>
         </div>
         <div class="term-stage">
           <p class="mono install-label" id="install-label">{v.terminal.install}</p>
@@ -886,23 +884,6 @@ const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52
     width: 40%;
   }
 
-  /* Vol. 06: the screen saver, at night in either theme. */
-  .night {
-    color: #f3ebdc;
-    background:
-      radial-gradient(60% 50% at 50% 62%, rgb(109 191 242 / 0.12), transparent 70%),
-      linear-gradient(180deg, transparent, #0d1226 6%, #0a0e1f 94%, transparent);
-  }
-
-  .night .vol-label,
-  .night .body {
-    color: #b7bdd2;
-  }
-
-  .night .vol-label b {
-    color: #f6b27c;
-  }
-
   .saver {
     display: grid;
     gap: clamp(2.5rem, 5vw, 3.5rem);
@@ -923,13 +904,12 @@ const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52
     max-width: 40rem;
     margin-top: 0;
     text-align: center;
-    color: #7d84a0;
   }
 
   .saver-fine a {
     margin-inline-start: 0.5rem;
     font-weight: 560;
-    color: #9ad3f7;
+    color: var(--sky-deep);
     text-decoration: none;
     white-space: nowrap;
   }
@@ -972,11 +952,6 @@ const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52
     font-size: 0.85rem;
   }
 
-  .agents {
-    padding-left: 0.9rem;
-    border-left: 2px solid var(--apricot);
-  }
-
   .term-stage {
     display: grid;
     gap: 0.6rem;
@@ -1016,20 +991,15 @@ const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52
   /* Four notes: 4 across, 2×2, or stacked — never 3 + 1. */
   .notes ol {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.2rem;
     margin: 2.4rem 0 0;
     padding: 0;
     list-style: none;
   }
 
-  @media (max-width: 1100px) {
-    .notes ol {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
 
-  @media (max-width: 600px) {
+  @media (max-width: 860px) {
     .notes ol {
       grid-template-columns: 1fr;
     }

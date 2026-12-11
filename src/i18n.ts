@@ -103,7 +103,6 @@ export type Strings = {
       /** Copy button on the install command, then its label once copied. */
       copy: string;
       copied: string;
-      agents: string;
     };
   };
   notes: {
@@ -178,11 +177,7 @@ const en: Strings = {
     timeline: {
       spine: 'Timeline',
       title: 'Your week of new episodes.',
-      body: 'The Timeline lays out recent and upcoming episodes from the anime you’re watching or plan to watch, day by day. Open an episode to see when it airs and turn on a reminder: AniShelf notifies you anywhere from an hour before airtime to an hour after, with timing you can set per show.',
-      points: [
-        'On iPad and Mac, open an episode beside the schedule',
-        'On Mac, find it as Recently Airing in the sidebar',
-      ],
+      body: 'Recent and upcoming episodes from the anime you’re watching or plan to watch, day by day. Turn on a reminder for any episode, from an hour before airtime to an hour after.',
       lockDate: 'Friday, December 11',
       now: 'now',
       airsNow: (ep) => `${ep} is airing now.`,
@@ -197,19 +192,15 @@ const en: Strings = {
     everywhere: {
       spine: 'Sync',
       title: 'One library, every device.',
-      body: 'iCloud Sync keeps your library, progress, and preferences in step across iPhone, iPad, and Mac. On iPad and Mac, a side panel shows details right beside your library.',
-      points: [
-        'Private iCloud database. No AniShelf account to create.',
-        'Full backups you can restore at any time',
-        'Export your library to keep, script, or analyze',
-      ],
+      body: 'iCloud Sync keeps your library, progress, and preferences in step across iPhone, iPad, and Mac.',
+      points: ['Full backups you can restore at any time'],
       exportLabel: 'Export as',
     },
     saver: {
       spine: 'Unwind',
       title: 'Your library, while your Mac rests.',
-      body: 'Turn your favorites, a category, or your whole library into a screen saver. Seven layouts, from a magazine cover to a timeline of when you watched each show. As your library changes, the screen saver keeps up on its own.',
-      fine: 'On Mac with macOS 26 or later. Set it up in Settings › Screen Saver.',
+      body: 'Turn your favorites, a category, or your whole library into a screen saver. As your library changes, the screen saver keeps up on its own.',
+      fine: 'On Mac with macOS 26 or later.',
       guide: 'Set up the screen saver',
       layouts: {
         editorial: 'Editorial Cover',
@@ -228,11 +219,10 @@ const en: Strings = {
     terminal: {
       spine: 'Terminal',
       title: 'Your library, from the command line.',
-      body: 'anishelf-cli gives you the ani command for your synced AniShelf library. List, search, summarize, and export it as JSON from any terminal. It’s read-only, so it never changes your library.',
+      body: 'anishelf-cli gives you the ani command for your synced AniShelf library. List, search, summarize, and export it as JSON from any terminal. It’s read-only, so it never changes your library. An AI agent can install and use it from SKILL.md.',
       install: 'Install with uv',
       copy: 'Copy',
       copied: 'Copied',
-      agents: 'SKILL.md lets an AI agent install and use ani for you.',
     },
   },
   notes: {
@@ -250,11 +240,6 @@ const en: Strings = {
       {
         title: 'Private by default',
         body: 'No ads, no tracking. Your library stays on your device, and in your private iCloud if you turn on sync.',
-      },
-      {
-        title: 'Open source',
-        body: 'The whole app is on GitHub under the Apache 2.0 license. Issues and pull requests are welcome.',
-        link: { label: 'View the source', href: GITHUB_URL },
       },
     ],
   },
@@ -343,8 +328,7 @@ const zh: Strings = {
     timeline: {
       spine: '时间轴',
       title: '本周新番，|一目了然。',
-      body: '时间轴按天列出你在看和想看的动画最近与即将播出的剧集。打开一集即可查看播出时间并开启提醒：AniShelf 会在播出前后一小时内通知你，每部作品的提醒时间都能单独设置。',
-      points: ['在 iPad 和 Mac 上，单集详情就在时间轴旁边', '在 Mac 上，它位于侧边栏的“最近播出”'],
+      body: '按天列出你在看和想看的动画最近与即将播出的剧集。任意一集都能开启提醒，时间可设在播出前后一小时内。',
       lockDate: '12月11日 星期五',
       now: '现在',
       airsNow: (ep) => `${ep} 正在播出。`,
@@ -359,19 +343,15 @@ const zh: Strings = {
     everywhere: {
       spine: '同步',
       title: '同一个资料库，|每台设备。',
-      body: 'iCloud 同步让资料库、观看进度和设置在 iPhone、iPad 与 Mac 之间保持一致。在 iPad 和 Mac 上，详情会显示在资料库旁边的侧边栏里。',
-      points: [
-        '数据存放在你私有的 iCloud 数据库，无需注册 AniShelf 账号',
-        '完整备份，随时恢复',
-        '导出资料库，留存、写脚本或做分析都可以',
-      ],
+      body: 'iCloud 同步让资料库、观看进度和设置在 iPhone、iPad 与 Mac 之间保持一致。',
+      points: ['完整备份，随时恢复'],
       exportLabel: '导出为',
     },
     saver: {
       spine: '屏保',
       title: 'Mac 休息时，|资料库登场。',
-      body: '把收藏、某个分类或整个资料库变成屏幕保护程序。七种布局，从杂志封面到按观看时间排列的时间轴。资料库有变化时，屏幕保护程序会自动跟上。',
-      fine: '适用于 macOS 26 及更高版本的 Mac。在设置 › 屏幕保护程序中开始设置。',
+      body: '把收藏、某个分类或整个资料库变成屏幕保护程序。资料库有变化时，屏幕保护程序会自动跟上。',
+      fine: '适用于 macOS 26 及更高版本的 Mac。',
       guide: '设置屏幕保护程序',
       layouts: {
         editorial: '杂志封面',
@@ -390,11 +370,10 @@ const zh: Strings = {
     terminal: {
       spine: '终端',
       title: '在命令行里|翻看资料库。',
-      body: 'anishelf-cli 提供 ani 命令，可在任意终端里列出、搜索、统计你已同步的 AniShelf 资料库，或导出为 JSON。它只读取数据，不会改动你的资料库。',
+      body: 'anishelf-cli 提供 ani 命令，可在任意终端里列出、搜索、统计你已同步的 AniShelf 资料库，或导出为 JSON。它只读取数据，不会改动你的资料库。把 SKILL.md 交给 AI Agent，它就能替你安装并使用。',
       install: '使用 uv 安装',
       copy: '复制',
       copied: '已复制',
-      agents: '把 SKILL.md 交给 AI Agent，它就能替你安装并使用 ani。',
     },
   },
   notes: {
@@ -412,11 +391,6 @@ const zh: Strings = {
       {
         title: '默认保护隐私',
         body: '没有广告，也不追踪。资料库保存在你的设备上；开启同步后，也只存放在你私有的 iCloud 里。',
-      },
-      {
-        title: '开源',
-        body: '完整源代码在 GitHub 上以 Apache 2.0 许可证开源，欢迎提 issue 和 PR。',
-        link: { label: '查看源代码', href: GITHUB_URL },
       },
     ],
   },
@@ -505,8 +479,7 @@ const ja: Strings = {
     timeline: {
       spine: 'タイムライン',
       title: '今週の新作を、|ひと目で。',
-      body: 'タイムラインには、視聴中と視聴予定のアニメの最近と今後のエピソードが日ごとに並びます。エピソードを開けば放送時刻を確認でき、リマインダーもオンにできます。通知は放送の1時間前から1時間後まで、作品ごとにタイミングを選べます。',
-      points: ['iPadとMacでは、スケジュールの横にエピソードの詳細を表示できます', 'Macでは、サイドバーの「最近の放送」から開けます'],
+      body: '視聴中と視聴予定のアニメの最近と今後のエピソードが、日ごとに並びます。どのエピソードにもリマインダーを設定でき、通知は放送の1時間前から1時間後まで選べます。',
       lockDate: '12月11日(金)',
       now: '今',
       airsNow: (ep) => `${ep}は現在放送中です。`,
@@ -521,19 +494,15 @@ const ja: Strings = {
     everywhere: {
       spine: '同期',
       title: 'どのデバイスでも、|同じライブラリ。',
-      body: 'iCloud同期で、ライブラリ、進捗、設定をiPhone・iPad・Macで同じ状態に保ちます。iPadとMacでは、ライブラリの横にサイドパネルで詳細を表示できます。',
-      points: [
-        'データはあなた専用のiCloudデータベースに保存。AniShelfのアカウントは不要',
-        'いつでも復元できるフルバックアップ',
-        'ライブラリをエクスポートして、保存・スクリプト・分析に',
-      ],
+      body: 'iCloud同期で、ライブラリ、進捗、設定をiPhone・iPad・Macで同じ状態に保ちます。',
+      points: ['いつでも復元できるフルバックアップ'],
       exportLabel: 'エクスポート形式',
     },
     saver: {
       spine: '眺める',
       title: 'Macが休むあいだ、|ライブラリが主役に。',
-      body: 'お気に入り、カテゴリ、ライブラリ全体をスクリーンセーバにできます。雑誌の表紙のようなレイアウトから、視聴した時期順に並ぶタイムラインまで、7種類のレイアウトから選べます。ライブラリが変わると、スクリーンセーバも自動で追いつきます。',
-      fine: 'macOS 26以降のMacで使えます。設定 › スクリーンセーバから設定します。',
+      body: 'お気に入り、カテゴリ、ライブラリ全体をスクリーンセーバにできます。ライブラリが変わると、スクリーンセーバも自動で追いつきます。',
+      fine: 'macOS 26以降のMacで使えます。',
       guide: 'スクリーンセーバを設定する',
       layouts: {
         editorial: '雑誌の表紙',
@@ -552,11 +521,10 @@ const ja: Strings = {
     terminal: {
       spine: 'ターミナル',
       title: 'ライブラリを、|コマンドラインから。',
-      body: 'anishelf-cliのaniコマンドで、同期済みのAniShelfライブラリを、どのターミナルからでも一覧・検索・統計、JSONへエクスポートできます。読み取り専用なので、ライブラリを書き換えることはありません。',
+      body: 'anishelf-cliのaniコマンドで、同期済みのAniShelfライブラリを、どのターミナルからでも一覧・検索・統計、JSONへエクスポートできます。読み取り専用なので、ライブラリを書き換えることはありません。SKILL.mdを渡せば、AIエージェントにも任せられます。',
       install: 'uvでインストール',
       copy: 'コピー',
       copied: 'コピーしました',
-      agents: 'SKILL.mdをAIエージェントに渡せば、aniのインストールから利用まで任せられます。',
     },
   },
   notes: {
@@ -574,11 +542,6 @@ const ja: Strings = {
       {
         title: 'プライバシー重視',
         body: '広告とトラッキングはありません。ライブラリはデバイスに保存され、同期をオンにした場合もあなた専用のiCloudにだけ保存されます。',
-      },
-      {
-        title: 'オープンソース',
-        body: 'アプリのソースコードはApache 2.0ライセンスでGitHubに公開しています。IssueやPull Requestも歓迎です。',
-        link: { label: 'ソースコードを見る', href: GITHUB_URL },
       },
     ],
   },
