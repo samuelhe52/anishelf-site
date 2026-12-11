@@ -12,7 +12,6 @@ import Petals from './Petals.astro';
 import SkyScene from './SkyScene.astro';
 import Shelf from './Shelf.astro';
 import ReminderMock from './ReminderMock.astro';
-import ReminderSettings from './ReminderSettings.astro';
 import ExportFormats from './ExportFormats.astro';
 import Terminal from './Terminal.astro';
 import Phrases from './Phrases.astro';
@@ -38,7 +37,7 @@ interface Props {
 const { locale } = Astro.props;
 const t = strings[locale];
 const v = t.volumes;
-const ids = ['collect', 'track', 'remind', 'reflect', 'sync', 'saver', 'terminal'];
+const ids = ['collect', 'track', 'timeline', 'reflect', 'sync', 'saver', 'terminal'];
 const label = (n: number) => t.volumeLabel(n);
 const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52/anishelf-cli.git@${CLI_VERSION}`;
 ---
@@ -95,8 +94,8 @@ const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52
         </div>
         <div class="trio">
           <Phone class="t1" {...screens.list} alt={t.alt.list} sizes="(min-width: 960px) 220px, 30vw" />
-          <Phone class="t2" {...screens.grid} alt={t.alt.grid} sizes="(min-width: 960px) 240px, 34vw" />
-          <Phone class="t3" {...screens.gallery} alt={t.alt.featured} sizes="(min-width: 960px) 220px, 30vw" />
+          <Phone class="t2" {...screens.gallery} alt={t.alt.featured} sizes="(min-width: 960px) 240px, 34vw" />
+          <Phone class="t3" {...screens.grid} alt={t.alt.grid} sizes="(min-width: 960px) 220px, 30vw" />
         </div>
       </div>
     </section>
@@ -129,18 +128,20 @@ const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52
       </div>
     </section>
 
-    <!-- Vol. 03 — Remind -->
+    <!-- Vol. 03 — Timeline -->
     <section class="vol" id={ids[2]} aria-labelledby={`${ids[2]}-title`}>
-      <div class="wrap vol-grid">
+      <div class="wrap vol-grid timeline-grid">
         <div class="vol-copy reveal">
-          <p class="mono vol-label"><b>{label(3)}</b><i></i>{v.remind.spine}</p>
-          <h2 id={`${ids[2]}-title`}><Phrases text={v.remind.title} /></h2>
-          <p class="body">{v.remind.body}</p>
-          <p class="fine">{v.remind.source}</p>
+          <p class="mono vol-label"><b>{label(3)}</b><i></i>{v.timeline.spine}</p>
+          <h2 id={`${ids[2]}-title`}><Phrases text={v.timeline.title} /></h2>
+          <p class="body">{v.timeline.body}</p>
+          <ul class="points">{v.timeline.points?.map((p) => <li>{p}</li>)}</ul>
+          <p class="fine">{v.timeline.source}</p>
         </div>
-        <div class="remind-stage">
-          <ReminderMock class="lock-phone" locale={locale} />
-          <ReminderSettings class="lock-card" locale={locale} />
+        <div class="timeline-stage">
+          <Tablet class="timeline-tablet" {...screens.ipadTimeline} alt={t.alt.ipadTimeline} sizes="(min-width: 1240px) 900px, 80vw" />
+          <Phone class="timeline-phone" {...screens.timeline} alt={t.alt.timeline} sizes="48vw" />
+          <ReminderMock class="timeline-lock" locale={locale} />
         </div>
       </div>
     </section>
@@ -162,8 +163,8 @@ const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52
 
     <!-- Vol. 05 — Sync -->
     <section class="vol" id={ids[4]} aria-labelledby={`${ids[4]}-title`}>
-      <div class="wrap sync">
-        <div class="sync-head reveal">
+      <div class="wrap wide">
+        <div class="wide-head reveal">
           <p class="mono vol-label"><b>{label(5)}</b><i></i>{v.everywhere.spine}</p>
           <h2 id={`${ids[4]}-title`}><Phrases text={v.everywhere.title} /></h2>
           <p class="body">{v.everywhere.body}</p>
@@ -172,7 +173,7 @@ const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52
           <Tablet class="sync-tablet" {...screens.ipadGrid} alt={t.alt.ipadGrid} sizes="(min-width: 1240px) 900px, 76vw" />
           <Laptop class="sync-laptop" {...screens.macGrid} alt={t.alt.macGrid} sizes="(min-width: 1240px) 440px, 38vw" />
         </div>
-        <div class="sync-foot">
+        <div class="wide-foot">
           <ul class="points">{v.everywhere.points?.map((p) => <li>{p}</li>)}</ul>
           <ExportFormats label={v.everywhere.exportLabel} />
         </div>
@@ -737,76 +738,103 @@ const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52
     background: var(--ink-faint);
   }
 
-  /* Vol. 03 */
-  .remind-stage {
-    position: relative;
-    padding-block: 1rem;
-  }
-
-  /* The phone sits right of center so the timing menu can lean against it. */
-  .remind-stage :global(.lock-phone) {
-    width: min(62%, 320px);
-    margin-inline: auto 6%;
-  }
-
-  .remind-stage :global(.lock-card) {
-    position: absolute;
-    top: 50%;
-    right: calc(6% + min(62%, 320px) - 2.5rem);
-    z-index: 1;
-    width: min(52%, 17rem);
-    rotate: -3deg;
-    translate: 0 -72%;
-  }
-
-  /* Slides out from behind the phone as the section scrolls in. */
-  @supports (animation-timeline: view()) {
-    .remind-stage :global(.lock-card) {
-      animation: slip linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
+  /* Vol. 03: the iPad gets a wider column than the phones in other volumes. */
+  @media (min-width: 861px) {
+    .timeline-grid {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     }
   }
 
-  @keyframes slip {
+  /* The iPad Timeline leads; the Lock Screen it leads to stands in front of its lower left corner. */
+  .timeline-stage {
+    position: relative;
+    padding-bottom: 9%;
+  }
+
+  .timeline-stage :global(.timeline-tablet) {
+    width: 84%;
+    margin-inline-start: auto;
+  }
+
+  .timeline-stage :global(.timeline-lock) {
+    position: absolute;
+    left: -1%;
+    bottom: 0;
+    z-index: 1;
+    /* Narrow enough to cover only the times and posters, never the titles. */
+    width: 22%;
+    rotate: -3deg;
+  }
+
+  /* Rises in front of the iPad as the section scrolls in. */
+  @supports (animation-timeline: view()) {
+    .timeline-stage :global(.timeline-lock) {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+
+  @keyframes rise-in {
     from {
       rotate: 0deg;
-      translate: 45% -72%;
+      translate: 0 14%;
       opacity: 0;
     }
   }
 
-  @media (max-width: 560px) {
-    .remind-stage :global(.lock-phone) {
-      width: min(78%, 320px);
-      margin-inline: auto 2%;
-    }
-
-    .remind-stage :global(.lock-card) {
-      position: relative;
-      top: auto;
-      right: auto;
-      width: min(86%, 17rem);
-      margin: -4.5rem auto 0 0;
-      translate: none;
-    }
-
-    @keyframes slip {
-      from {
-        rotate: 0deg;
-        opacity: 0;
-      }
-    }
-  }
-
-  .remind-stage::before {
+  .timeline-stage::before {
     content: '';
     position: absolute;
-    inset: 12% 8%;
+    left: -4%;
+    bottom: -4%;
     z-index: -1;
+    width: 40%;
+    aspect-ratio: 1;
     border-radius: 50%;
     background: radial-gradient(closest-side, color-mix(in oklab, var(--apricot) 35%, transparent), transparent);
     filter: blur(20px);
+  }
+
+  .timeline-stage :global(.timeline-phone) {
+    display: none;
+  }
+
+  /* Too narrow for the iPad to read: the iPhone Timeline and the Lock Screen stand side by side. */
+  @media (max-width: 560px) {
+    .timeline-stage {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: min(100%, 460px);
+      padding: 0 2% 10%;
+    }
+
+    .timeline-stage :global(.timeline-tablet) {
+      display: none;
+    }
+
+    .timeline-stage :global(.timeline-phone) {
+      display: block;
+      rotate: -3deg;
+      translate: 6% 0;
+    }
+
+    .timeline-stage :global(.timeline-lock) {
+      position: relative;
+      left: auto;
+      /* Its screen is all positioned layers, so it has no content width of its own. */
+      width: 100%;
+      rotate: 3deg;
+      translate: -6% 10%;
+    }
+
+    @keyframes rise-in {
+      from {
+        rotate: 0deg;
+        translate: -6% 22%;
+        opacity: 0;
+      }
+    }
   }
 
   /* Vol. 04 */
@@ -823,23 +851,23 @@ const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52
     rotate: -4deg;
   }
 
-  /* Vol. 05 */
-  .sync {
+  /* Full-width volumes: a centered head, a wide stage, and a foot below a rule. */
+  .wide {
     display: grid;
     gap: clamp(2.5rem, 5vw, 4rem);
   }
 
-  .sync-head {
+  .wide-head {
     display: grid;
     justify-items: center;
     text-align: center;
   }
 
-  .sync-head .body {
+  .wide-head .body {
     max-width: 40rem;
   }
 
-  /* The iPad leads; a smaller Mac stands in front of its lower right corner. */
+  /* Vol. 05: the iPad leads; a smaller Mac stands in front of its lower right corner. */
   .sync-stage {
     position: relative;
     width: min(100%, 1100px);
@@ -906,7 +934,7 @@ const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52
     white-space: nowrap;
   }
 
-  .sync-foot {
+  .wide-foot {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
@@ -917,7 +945,7 @@ const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52
     border-top: 1px solid var(--rule);
   }
 
-  .sync-foot .points {
+  .wide-foot .points {
     margin: 0;
     padding: 0;
     border: 0;
@@ -925,7 +953,7 @@ const install = `uv tool install --python 3.13 git+https://github.com/samuelhe52
   }
 
   @media (max-width: 860px) {
-    .sync-foot {
+    .wide-foot {
       grid-template-columns: 1fr;
     }
   }

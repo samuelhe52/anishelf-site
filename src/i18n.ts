@@ -78,23 +78,13 @@ export type Strings = {
   volumes: {
     collect: Volume;
     track: Volume & { statuses: [string, string, string, string] };
-    remind: Volume & {
+    timeline: Volume & {
       /** Lock Screen date in the reminder mockup, in the system's own format. */
       lockDate: string;
       now: string;
       airsNow: (episode: string) => string;
       airsIn: (episode: string, minutes: number) => string;
       source: string;
-      /** Airing Reminders card beside the Lock Screen, worded as in the app. */
-      card: {
-        title: string;
-        subtitle: string;
-        remindMe: string;
-        /** The app's default timing preset. */
-        timing: string;
-        manage: string;
-        nextEpisode: string;
-      };
     };
     reflect: Volume;
     everywhere: Volume & { exportLabel: string };
@@ -174,7 +164,7 @@ const en: Strings = {
       title: 'Find any anime and add it in seconds.',
       body: 'Search The Movie Database in English, Chinese, or Japanese. Add a whole series, a single season, or a film, or paste a list of titles and TMDb IDs to add them all at once.',
       points: [
-        'Three ways to browse: a poster grid, a detailed list, and a gallery carousel',
+        'Four ways to browse: a poster grid, a CoverFlow gallery, a detailed list, and a timeline of airing shows',
         'Categories you build by hand or just by describing them, plus favorites, filters, and sorting',
         'Multi-select to change status, score, or dates for many entries at once',
       ],
@@ -185,23 +175,19 @@ const en: Strings = {
       body: 'Every entry keeps its own watch status, start and finish dates, episode progress, score, and notes, with a note for each episode too. Episode summaries, cast, and TMDb ratings are a tap away.',
       statuses: ['Planned', 'Watching', 'Watched', 'Dropped'],
     },
-    remind: {
-      spine: 'Remind',
-      title: 'Know when the next episode airs.',
-      body: 'See broadcast times for currently airing shows, then turn on reminders. AniShelf schedules a notification for each new episode, anywhere from an hour before airtime to an hour after, and you can set the timing per show.',
-      lockDate: 'Saturday, August 8',
+    timeline: {
+      spine: 'Timeline',
+      title: 'Your week of new episodes.',
+      body: 'The Timeline lays out recent and upcoming episodes from the anime you’re watching or plan to watch, day by day. Open an episode to see when it airs and turn on a reminder: AniShelf notifies you anywhere from an hour before airtime to an hour after, with timing you can set per show.',
+      points: [
+        'On iPad and Mac, open an episode beside the schedule',
+        'On Mac, find it as Recently Airing in the sidebar',
+      ],
+      lockDate: 'Friday, December 11',
       now: 'now',
       airsNow: (ep) => `${ep} is airing now.`,
       airsIn: (ep, m) => `${ep} airs in ${m} minutes.`,
       source: 'Broadcast schedules are provided by TVmaze where available.',
-      card: {
-        title: 'Airing Reminders',
-        subtitle: 'Get reminders for upcoming episodes.',
-        remindMe: 'Remind Me',
-        timing: '15 minutes before',
-        manage: 'Manage Reminders',
-        nextEpisode: 'Next Episode',
-      },
     },
     reflect: {
       spine: 'Reflect',
@@ -298,12 +284,14 @@ const en: Strings = {
     icon: 'AniShelf app icon',
     grid: 'AniShelf library as a grid of anime posters',
     list: 'AniShelf library as a list with watch status, episode, and score',
-    featured: 'AniShelf gallery view as a carousel of posters',
+    featured: 'AniShelf gallery in the CoverFlow layout',
     detail: 'Anime detail page with TMDb score, episodes, and studio',
     manage: 'Watch management with status, dates, episode progress, and notes',
     stats: 'Library statistics with counts by watch status and favorites',
     ipadGrid: 'AniShelf on iPad with the poster grid and a side panel showing anime details',
     ipadStats: 'AniShelf on iPad showing library statistics and settings',
+    timeline: 'AniShelf Timeline listing upcoming episodes by day',
+    ipadTimeline: 'AniShelf Timeline on iPad, with an episode’s airtime and reminder beside the schedule',
     macGrid: 'AniShelf on Mac with the sidebar, poster grid, and inspector',
     tmdb: 'The Movie Database (TMDB) logo',
   },
@@ -341,7 +329,7 @@ const zh: Strings = {
       title: '想追的|动画，|搜一下就能加入。',
       body: '用中文、英文或日文搜索 TMDb。可以添加整部系列、单独某一季或一部电影；也能粘贴一串标题或 TMDb ID，一次性批量添加。',
       points: [
-        '三种浏览方式：海报网格、详细列表和轮播图库',
+        '四种浏览方式：海报网格、CoverFlow 图库、详细列表和播出时间轴',
         '手动整理或一句话描述就能创建的分类，加上收藏、筛选与排序',
         '多选条目，批量修改观看状态、评分或日期',
       ],
@@ -352,23 +340,16 @@ const zh: Strings = {
       body: '每个条目都有自己的观看状态、起止日期、观看进度、评分和笔记，每一集也能单独记笔记。每集摘要、声优阵容和 TMDb 评分，点一下就能看到。',
       statuses: ['想看', '在看', '已看完', '中断'],
     },
-    remind: {
-      spine: '提醒',
-      title: '新一集，|不再错过。',
-      body: '查看连载中番剧的播出时间，并开启提醒。AniShelf 会为每一集新番安排通知，时间可设在播出前后一小时内，每部作品也能单独设置。',
-      lockDate: '8月8日 星期六',
+    timeline: {
+      spine: '时间轴',
+      title: '本周新番，|一目了然。',
+      body: '时间轴按天列出你在看和想看的动画最近与即将播出的剧集。打开一集即可查看播出时间并开启提醒：AniShelf 会在播出前后一小时内通知你，每部作品的提醒时间都能单独设置。',
+      points: ['在 iPad 和 Mac 上，单集详情就在时间轴旁边', '在 Mac 上，它位于侧边栏的“最近播出”'],
+      lockDate: '12月11日 星期五',
       now: '现在',
       airsNow: (ep) => `${ep} 正在播出。`,
       airsIn: (ep, m) => `${ep} 将在 ${m} 分钟后播出。`,
       source: '播出时间来自 TVmaze（如有）。',
-      card: {
-        title: '播出提醒',
-        subtitle: '接收即将播出剧集的提醒。',
-        remindMe: '提醒我',
-        timing: '提前 15 分钟',
-        manage: '管理提醒',
-        nextEpisode: '下一集',
-      },
     },
     reflect: {
       spine: '回顾',
@@ -465,12 +446,14 @@ const zh: Strings = {
     icon: 'AniShelf 应用图标',
     grid: 'AniShelf 资料库的海报网格视图',
     list: 'AniShelf 资料库的列表视图，显示观看状态、集数和评分',
-    featured: 'AniShelf 图库视图中的海报轮播',
+    featured: 'AniShelf 图库的 CoverFlow 布局',
     detail: '动画详情页，显示 TMDb 评分、集数和制作公司',
     manage: '观看管理：状态、日期、观看进度与笔记',
     stats: '资料库统计：各观看状态与收藏的数量',
     ipadGrid: 'iPad 上的 AniShelf：海报网格与显示动画详情的侧边栏',
     ipadStats: 'iPad 上的 AniShelf：资料库统计与设置',
+    timeline: 'AniShelf 时间轴：按天列出即将播出的剧集',
+    ipadTimeline: 'iPad 上的 AniShelf 时间轴：日程旁显示单集的播出时间和提醒',
     macGrid: 'Mac 上的 AniShelf：侧边栏、海报网格与检查器',
     tmdb: 'The Movie Database（TMDB）标志',
   },
@@ -508,7 +491,7 @@ const ja: Strings = {
       title: '気になるアニメは、|検索して|すぐ追加。',
       body: 'The Movie Databaseを日本語・英語・中国語で検索。シリーズ全体、特定のシーズン、劇場版を追加できます。タイトルやTMDb IDをまとめて貼り付ければ、一括追加も。',
       points: [
-        'グリッド、リスト、カルーセルのギャラリー。3つの表示で眺められます',
+        'グリッド、CoverFlowのギャラリー、リスト、放送中のタイムライン。4つの表示で眺められます',
         '手で分けても、言葉で説明するだけでも作れるカテゴリに、お気に入り、フィルター、並べ替え',
         '複数選択で、視聴状況・スコア・日付をまとめて変更',
       ],
@@ -519,23 +502,16 @@ const ja: Strings = {
       body: '作品ごとに、視聴状況、開始日と終了日、エピソードの進捗、スコア、ノートを記録。ノートは1話ごとにも残せます。各話のあらすじやキャスト、TMDbのスコアもすぐに確認できます。',
       statuses: ['見たい', '視聴中', '視聴済', '中断'],
     },
-    remind: {
-      spine: '知らせる',
-      title: '新しい話を、|見逃さない。',
-      body: '放送中の作品の放送時間を確認して、リマインダーをオンに。新しいエピソードごとに通知を設定します。タイミングは放送の1時間前から1時間後まで、作品ごとに選べます。',
-      lockDate: '8月8日(土)',
+    timeline: {
+      spine: 'タイムライン',
+      title: '今週の新作を、|ひと目で。',
+      body: 'タイムラインには、視聴中と視聴予定のアニメの最近と今後のエピソードが日ごとに並びます。エピソードを開けば放送時刻を確認でき、リマインダーもオンにできます。通知は放送の1時間前から1時間後まで、作品ごとにタイミングを選べます。',
+      points: ['iPadとMacでは、スケジュールの横にエピソードの詳細を表示できます', 'Macでは、サイドバーの「最近の放送」から開けます'],
+      lockDate: '12月11日(金)',
       now: '今',
       airsNow: (ep) => `${ep}は現在放送中です。`,
       airsIn: (ep, m) => `${ep}は${m}分後に放送されます。`,
       source: '放送スケジュールはTVmazeから取得しています（対応作品のみ）。',
-      card: {
-        title: '放送リマインダー',
-        subtitle: '今後のエピソードのリマインダーを受け取ります。',
-        remindMe: 'リマインド',
-        timing: '15分前',
-        manage: 'リマインダーを管理',
-        nextEpisode: '次回',
-      },
     },
     reflect: {
       spine: 'ふり返る',
@@ -631,12 +607,14 @@ const ja: Strings = {
     icon: 'AniShelfのアプリアイコン',
     grid: 'AniShelfのライブラリをポスターのグリッドで表示',
     list: '視聴状況・エピソード・スコアを表示したAniShelfのリスト',
-    featured: 'ポスターをカルーセルで表示したAniShelfのギャラリー',
+    featured: 'CoverFlowレイアウトで表示したAniShelfのギャラリー',
     detail: 'TMDbスコア、エピソード数、制作会社を表示した作品の詳細',
     manage: '視聴状況、日付、エピソードの進捗、ノートを編集する視聴管理',
     stats: '視聴状況ごとの数とお気に入りを表示したライブラリの統計',
     ipadGrid: 'iPadのAniShelf。ポスターのグリッドと、作品の詳細を表示するサイドパネル',
     ipadStats: 'iPadのAniShelf。ライブラリの統計と設定',
+    timeline: 'AniShelfのタイムライン。今後のエピソードを日ごとに表示',
+    ipadTimeline: 'iPadのAniShelfのタイムライン。スケジュールの横に、エピソードの放送時刻とリマインダー',
     macGrid: 'MacのAniShelf。サイドバー、ポスターグリッド、インスペクタ',
     tmdb: 'The Movie Database（TMDB）のロゴ',
   },

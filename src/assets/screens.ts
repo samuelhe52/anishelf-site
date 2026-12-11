@@ -18,6 +18,8 @@ import ipadGrid from './screens/ipad/01-grid-view-inspector.jpeg';
 import ipadGridDark from './screens/ipad/dark/01-grid-view-inspector.jpeg';
 import ipadStats from './screens/ipad/04-library-stats-and-settings.jpeg';
 import ipadStatsDark from './screens/ipad/dark/04-library-stats-and-settings.jpeg';
+import ipadTimeline from './screens/ipad/05-timeline-inspector.jpeg';
+import ipadTimelineDark from './screens/ipad/dark/05-timeline-inspector.jpeg';
 import macGrid from './screens/mac/dark/01-library-window.png';
 import saverEditorial from './screens/mac/screen-saver/01-editorial-cover.jpeg';
 import saverDeck from './screens/mac/screen-saver/02-deck-fan.jpeg';
@@ -43,6 +45,7 @@ export const screens = {
   timeline: { src: timeline, dark: timelineDark },
   ipadGrid: { src: ipadGrid, dark: ipadGridDark },
   ipadStats: { src: ipadStats, dark: ipadStatsDark },
+  ipadTimeline: { src: ipadTimeline, dark: ipadTimelineDark },
   // The Mac shots exist only in dark mode so far.
   macGrid: { src: macGrid, dark: macGrid },
 } satisfies Record<string, Screen>;

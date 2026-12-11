@@ -12,13 +12,13 @@ interface Props {
 }
 
 const { locale, class: className } = Astro.props;
-const r = strings[locale].volumes.remind;
+const r = strings[locale].volumes.timeline;
 
-// Titles mirror entries visible in the app screenshots.
+// The same shows and episodes as the Timeline screenshot beside it, at 21:15 on its "today".
 const items = [
-  { title: 'さよならララ', body: r.airsIn('S01E08', 15), time: r.now },
-  { title: 'きみが死ぬまで恋をしたい', body: r.airsNow('S01E07'), time: '2h' },
-  { title: 'スーパーの裏でヤニ吸うふたり', body: r.airsIn('S01E02', 30), time: '1d' },
+  { title: '薬屋のひとりごと', body: r.airsIn('S01E59', 15), time: r.now },
+  { title: '氷の城壁', body: r.airsNow('S01E25'), time: '22h' },
+  { title: '東京リベンジャーズ', body: r.airsNow('S01E60'), time: '7d' },
 ];
 ---
 
@@ -28,7 +28,7 @@ const items = [
     <Image class="status" src={statusIcons} alt="" aria-hidden="true" />
     <div class="clock" aria-hidden="true">
       <span class="date">{r.lockDate}</span>
-      <span class="time">23:15</span>
+      <span class="time">21:15</span>
     </div>
     <ul class="stack" aria-hidden="true">
       {
