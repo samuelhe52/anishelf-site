@@ -243,8 +243,10 @@ const widths = [640, 960, 1400, 2000];
     gap: clamp(1.4rem, 3vw, 2.2rem);
   }
 
+  /* Sized so the Mac, its tabs and the fine print fit under the site header in a short window.
+     1.656 is the laptop's width-to-height ratio; 16rem covers everything else on screen. */
   .showcase :global(.saver-laptop) {
-    width: min(100%, 1080px);
+    width: min(100%, 960px, max(36rem, calc((100svh - 16rem) * 1.656)));
   }
 
   /* The slides scroll sideways and snap one layout at a time. */
