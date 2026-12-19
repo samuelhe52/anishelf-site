@@ -35,10 +35,12 @@ Tap the search button at the bottom right, then search for a series or film by n
 ## Browse your library {#library}
 
 - Tap the icon at the bottom left to switch between the grid, list, gallery, and timeline views. The gallery uses a CoverFlow layout. To use the classic one, change **Gallery Style** in Settings › Appearance & Interaction.
+- On iPhone, turn the phone sideways in the gallery and spread two fingers, or tap the expand button beside Settings, to enter Immersive Mode. Pinch to exit.
 - The timeline shows recent and upcoming episodes of the airing anime you’re watching or plan to watch. On Mac, choose **Recently Airing** in the sidebar.
 - Use the status bar at the bottom center to show one status at a time, such as Watching.
 - Touch and hold an entry for more actions. In list view, swipe an entry left or right to update its status or delete it. Swipe left and tap **Open**, or swipe all the way, to open it in another app. To skip the choice, pick an app under **Swipe Action Opens** in Settings › Appearance & Interaction.
 - On Mac, the sidebar holds your library and categories, and the selected entry's details appear in the inspector beside it. Choose File › **New Window** to open another window. On iPad and Mac, each window keeps its own category, filters, sorting, and view mode.
+- On iPad and an unfolded iPhone Duo, tap the expand button in the inspector to show the entry full screen. Tap the collapse button to go back.
 - To change many entries at once, tap **Select** at the top right of the list or grid view. You can change the status, score, favorite, and dates of the selected entries, or delete them.
 
 ## Organize with categories {#categories}
@@ -80,7 +82,9 @@ To score an entry, tap a star. Tap the same star again to add a half star, such 
 
 Tap **Open In** to open the entry in Infuse, Kazumi, or bilibili, or on its homepage. Apps that aren't installed are listed as **Not Installed**.
 
-Scroll down for the overview, voice cast, and a summary of each episode. Tap the heart to favorite the entry, or the share button to make a poster you can send to friends. The **···** menu has more options, such as converting between a series and its seasons, or marking an entry as Dropped.
+Scroll down for the overview, voice cast, and a summary of each episode. Tap the heart to favorite the entry, or the share button to make a poster you can send to friends. The **···** menu has more options, such as converting between a series and its seasons, or marking an entry as Dropped. Choose **Refresh Metadata** there to fetch the latest info for just that entry.
+
+On iPhone, turn the phone sideways to see the entry’s artwork full screen, with its details in a panel at the side. Drag the panel to expand it. Touch and hold the artwork to hide everything else until you let go.
 
 ## Episode notes {#episode-notes}
 
@@ -112,6 +116,19 @@ Eligible series show their broadcast times on the detail page. For a show that�
 
 Broadcast schedules come from TVmaze, so some shows don’t have them. Reminders are set separately on each device.
 
+## Widgets {#widgets}
+
+Add AniShelf widgets to your Home Screen on iPhone and iPad, or to the desktop on Mac:
+
+- **Up Next:** when the next episodes in your library air.
+- **Week Ahead:** how many episodes air each day over the next week.
+- **Now Watching:** your progress on the shows you’re watching.
+- **From Your Shelf** and **Three Picks:** a show or film from your library, or three at once, changing on a schedule.
+
+On iPhone and iPad, Up Next and Now Watching also fit on the Lock Screen, and the **Open Timeline** control can go in Control Center.
+
+To change what a widget shows, touch and hold it (right-click on Mac) and choose **Edit Widget**. From Your Shelf and Three Picks can pick from one **Category**, **Status**, or **Entry Type**, or from your favorites only, and you can set how often they change under **Rotation**. Turn on **Always Show in Full Color** to keep artwork in color when the Home Screen is tinted.
+
 ## Sync, back up, and export {#sync}
 
 Tap the settings icon at the top right to open Settings, which also shows your library statistics. These controls are in **Sync & Data**:
@@ -130,7 +147,7 @@ AniShelf can show titles, overviews, and other anime info in English, Chinese, o
 
 Posters prefer the anime’s original language by default. To show posters in your anime info language when TMDb has one, choose **Follow Anime Info Language** under Default Poster on the same page.
 
-The new language applies only to info that AniShelf fetches afterward. AniShelf asks whether to refresh your existing entries. Tap **Refresh** to update them now. With a large library, this can take a while. To refresh later, tap **Refresh Infos** in Settings › Metadata & Images.
+The new language applies only to info that AniShelf fetches afterward. AniShelf asks whether to refresh your existing entries. Tap **Refresh** to update them now. With a large library, this can take a while. To refresh later, tap **Refresh Infos** in Settings › Metadata & Images. To refresh one entry, choose **Refresh Metadata** in the **···** menu on its detail page.
 
 ## Show your library as a Mac screen saver {#screen-saver}
 
