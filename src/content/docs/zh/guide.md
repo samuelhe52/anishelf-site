@@ -58,7 +58,7 @@ AniShelf 支持 iOS 或 iPadOS 26 及以上版本的 iPhone 与 iPad，并提供
 
 借助智能功能，你可以用自己的话描述一个分类，例如“我打了 4 星及以上的机战番”，AniShelf 会在资料库中找出匹配的动画。
 
-1. 打开设置 › 智能功能，选择要使用的模型。设备支持并开启 Apple Intelligence 时，可以使用在设备上运行的 Apple Intelligence。在 iOS、iPadOS 和 macOS 27 及更高版本上，也可以改用自己的 OpenAI、OpenRouter、阿里云百炼（Bailian，需使用华北2（北京）地域的 API 密钥）或 DeepSeek API 密钥。
+1. 打开设置 › 智能功能，选择要使用的模型。设备支持并开启 Apple Intelligence 时，可以使用在设备上运行的 Apple Intelligence。在中国大陆，即使已在设置中开启 Apple Intelligence，依赖 Apple Intelligence 的智能功能仍可能无法使用。在 iOS、iPadOS 和 macOS 27 及更高版本上，也可以改用自己的 OpenAI、OpenRouter、阿里云百炼（Bailian，需使用华北2（北京）地域的 API 密钥）或 DeepSeek API 密钥。
 2. 开启资料库分类后，在状态栏菜单的 **分类** 或分类管理中选择 **通过描述创建…**。在 Mac 上，侧边栏中也有这个选项。
 3. 输入描述。AniShelf 会给出分类名称，显示它理解的筛选条件，并逐一检查你的动画。点击海报可以加入或排除作品。
 4. 点击 **创建分类**。
@@ -197,6 +197,10 @@ AniShelf 可以用英文、中文或日文显示标题、简介等动画信息�
 ### AniShelf 占用的存储空间较大 {#storage}
 
 从 1.108.0 版本开始，AniShelf 缓存的图片体积更小，但旧版本缓存的图片在清除前会一直保留。打开设置 › 元数据与图片，点击 **查看缓存大小**，再点击 **清空缓存**，然后点击 **预加载图片** 重新下载即可。
+
+### 已开启 Apple Intelligence，智能功能却无法使用 {#smart-features-unavailable}
+
+在中国大陆，Apple 目前不向第三方应用开放设备端的 Foundation Models，因此依赖 Apple Intelligence 的智能功能可能无法使用，即使已在设置中开启 Apple Intelligence。Siri 等系统功能仍可以使用 Apple Intelligence。如果在设置 › 智能功能中，Apple Intelligence 一行显示 **此设备不可用**，在 iOS、iPadOS 和 macOS 27 及更高版本上，可以改用自己的 OpenAI、OpenRouter、阿里云百炼或 DeepSeek API 密钥。
 
 ### 遇到其他问题 {#other-problems}
 

@@ -58,7 +58,7 @@ Categories sync with iCloud Sync and are included in backups.
 
 With Smart Features, you can describe a category in your own words, such as “mecha shows I rated 4 stars or higher”, and AniShelf finds the matching anime in your library.
 
-1. Open Settings › Smart Features and choose a model. Apple Intelligence runs on your device when it’s supported and turned on. On iOS, iPadOS, and macOS 27 or later, you can instead add your own API key for OpenAI, OpenRouter, Bailian (the key must be from the China (Beijing) region), or DeepSeek.
+1. Open Settings › Smart Features and choose a model. Apple Intelligence runs on your device when it’s supported and turned on. In mainland China, Smart Features that rely on Apple Intelligence may be unavailable even if Apple Intelligence is enabled in Settings. On iOS, iPadOS, and macOS 27 or later, you can instead add your own API key for OpenAI, OpenRouter, Bailian (the key must be from the China (Beijing) region), or DeepSeek.
 2. With Library Categories on, choose **Describe…** from **Category** in the status bar’s menu or in the category manager. On Mac, it’s also in the sidebar.
 3. Type your description. AniShelf suggests a name, shows the filters it understood, and checks your anime one by one. Tap a poster to include it or leave it out.
 4. Tap **Create Category**.
@@ -197,6 +197,10 @@ A newer version of AniShelf saved your library, for example on another device or
 ### AniShelf uses a lot of storage {#storage}
 
 Since version 1.108.0, AniShelf caches images at a smaller size, but images cached by earlier versions stay until you clear them. In Settings › Metadata & Images, tap **Check Metadata Cache Size**, then **Clear Cache**. Then tap **Prefetch Images** to download them again.
+
+### Smart Features are unavailable, but Apple Intelligence is on {#smart-features-unavailable}
+
+In mainland China, Apple doesn’t open its on-device Foundation Models to third-party apps. Smart Features that rely on Apple Intelligence may be unavailable even if Apple Intelligence is enabled in Settings. Siri and other system features can still use Apple Intelligence. If the Apple Intelligence row in Settings › Smart Features shows **Not available on this device**, you can still use your own API key on iOS, iPadOS, and macOS 27 or later. Open Settings › Smart Features and add a key for OpenAI, OpenRouter, Bailian, or DeepSeek.
 
 ### Something else isn’t working {#other-problems}
 

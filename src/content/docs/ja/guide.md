@@ -58,7 +58,7 @@ AniShelfを初めて開くと、TMDbのAPIキーの入力を求められます�
 
 スマート機能を使うと、「4つ星以上を付けたロボットアニメ」のように作りたいカテゴリを言葉で説明するだけで、AniShelfがライブラリから当てはまる作品を探します。
 
-1. 設定 › スマート機能を開き、使うモデルを選びます。デバイスが対応していてApple Intelligenceがオンなら、デバイス上で動くApple Intelligenceを使えます。iOS、iPadOS、macOS 27以降では、代わりに自分のOpenAI、OpenRouter、Bailian（中国（北京）リージョンのキーが必要）、DeepSeekのいずれかのAPIキーを追加することもできます。
+1. 設定 › スマート機能を開き、使うモデルを選びます。デバイスが対応していてApple Intelligenceがオンなら、デバイス上で動くApple Intelligenceを使えます。中国本土では、設定でApple Intelligenceをオンにしていても、Apple Intelligenceを使うスマート機能が利用できない場合があります。iOS、iPadOS、macOS 27以降では、代わりに自分のOpenAI、OpenRouter、Bailian（中国（北京）リージョンのキーが必要）、DeepSeekのいずれかのAPIキーを追加することもできます。
 2. ライブラリのカテゴリをオンにした状態で、ステータスバーのメニューの「カテゴリ」、またはカテゴリの管理画面で「説明して作成…」を選びます。Macではサイドバーにもあります。
 3. 説明を入力します。AniShelfがカテゴリ名を提案し、読み取った条件を表示して、作品を1つずつ確認します。ポスターをタップすると、その作品を含めるか外すかを切り替えられます。
 4. 「カテゴリを作成」をタップします。
@@ -197,6 +197,10 @@ iCloud同期をオンにしたときや再構築したとき、AniShelfはこの
 ### ストレージの使用量が多い {#storage}
 
 バージョン1.108.0から、AniShelfは画像を小さいサイズでキャッシュします。ただし、以前のバージョンがキャッシュした画像は削除するまで残ります。設定 › メタデータと画像で「キャッシュサイズ確認」をタップし、「キャッシュ削除」をタップします。そのあと「画像をプリフェッチ」をタップすると、画像をもう一度ダウンロードします。
+
+### Apple Intelligenceがオンなのにスマート機能が使えない {#smart-features-unavailable}
+
+中国本土では、AppleはオンデバイスのFoundation Modelsをサードパーティ製アプリに開放していません。そのため、設定でApple Intelligenceをオンにしていても、Apple Intelligenceを使うスマート機能が利用できない場合があります。Siriなどのシステム機能ではApple Intelligenceを引き続き使えます。設定 › スマート機能でApple Intelligenceの項目に「このデバイスでは利用できません」と表示される場合は、iOS、iPadOS、macOS 27以降で、OpenAI、OpenRouter、Bailian、DeepSeekのいずれかのAPIキーを追加して使えます。
 
 ### そのほかの問題 {#other-problems}
 
